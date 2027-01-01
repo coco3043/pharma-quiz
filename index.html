@@ -1,0 +1,482 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>藥物分析國考題庫</title>
+<meta name="claude:search" content="藥師國考藥物分析的選擇題練習網頁，分成非水滴定、碘量法與碘定法、灰分與水分、油脂常數、揮發油定量、生物鹼與胺類、溶解度七章。學生點選答案後立即看到對錯與解析，可依主題、題目來源（國考、講義練習題、老師練習題）與作答狀態篩選，並附考前速記表。深紫色標題區配上題目卡片，類似線上題庫或刷題工具。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday: a study tool for pharmacy students
+   IDEA a non-aqueous titration with crystal violet: violet until the endpoint, emerald when you get it right
+   PICTURE the question cards themselves, plus a progress "burette" that turns from violet to emerald
+   COLOUR deep crystal violet band, white ground, emerald for correct, brick red for wrong
+   TYPE Noto Sans TC 900 for titles + Noto Sans TC text, IBM Plex Mono for equations
+   LAYOUT violet band with title, progress and filters; one column of cards up to 860px; stacks the same on a phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131119);--panel:light-dark(#ffffff,#1c1926);--soft:light-dark(#f5f2fb,#24202f);
+--ink:light-dark(#1b1726,#ece9f4);--muted:light-dark(#5d5770,#a59fb7);--line:light-dark(#e2ddec,#342f42);
+--violet:light-dark(#4a2a92,#2a1a56);--violet-ink:#ffffff;--violet-soft:light-dark(#ebe5f8,#2b2441);--accent:light-dark(#5b37b0,#b3a0f2);
+--ok:light-dark(#0b8a5f,#4fd19b);--ok-soft:light-dark(#e3f5ed,#163328);--bad:light-dark(#b8382b,#f2877b);--bad-soft:light-dark(#fbeae7,#3a2120);
+--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--sans:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--violet);color:var(--violet-ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);padding-bottom:1.6rem}
+.hero h1{font-size:clamp(32px,6vw,48px);font-weight:900;line-height:1.1;letter-spacing:-.01em;margin:0}
+.hero p{margin:.5rem 0 0;opacity:.85;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:1.4rem}
+.stat b{display:block;font:500 clamp(24px,4vw,32px)/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;opacity:.8}
+.chap{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.chap button{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:99px;padding:6px 14px;font-size:15px}
+.chap button:hover{background:rgba(255,255,255,.12)}
+.chap button[aria-selected=true]{background:#fff;color:#2f1a6b;border-color:#fff;font-weight:700}
+.burette{margin-top:1rem;height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.burette i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#2dd4a0);transition:width .4s}
+.burette-cap{display:flex;justify-content:space-between;font-size:12px;opacity:.75;margin-top:4px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 12px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--violet-soft);color:var(--ink);font-weight:700}
+select{font:inherit;font-size:14px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.btn{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:6px 12px;font-size:14px}
+.btn:hover{border-color:var(--accent)}
+.btn.warn{border-color:var(--bad);color:var(--bad)}
+.spacer{flex:1}
+.count{font-size:13px;color:var(--muted);white-space:nowrap}
+main{padding-block:20px 40px}
+details.sheet{border:1px solid var(--line);border-radius:14px;background:var(--soft);margin-bottom:22px}
+details.sheet summary{padding:14px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.sheet summary::after{content:"展開";font-weight:400;font-size:14px;color:var(--accent)}
+details.sheet[open] summary::after{content:"收合"}
+.scroll{overflow-x:auto;padding:0 18px 16px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-top:1px solid var(--line)}
+thead th{border-top:0;font-size:13px;color:var(--muted)}
+tbody th{font-weight:700;white-space:nowrap}
+.sheet-note{padding:0 18px 16px;font-size:14px;color:var(--muted);margin:0}
+.list{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card.is-ok{border-color:var(--ok)}
+.card.is-bad{border-color:var(--bad)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.pill{border-radius:99px;padding:1px 10px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.pill.no{font:500 13px var(--mono);background:var(--violet-soft);border-color:transparent}
+.pill.tag{color:var(--accent);border-color:var(--accent)}
+.figimg{display:block;max-width:min(100%,240px);margin:0 0 12px;background:#fff;border-radius:10px;padding:8px}
+.pill.teach{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.state{margin-left:auto;font-weight:700;white-space:nowrap}
+.state.ok{color:var(--ok)}.state.bad{color:var(--bad)}
+.stem{font-size:17px;font-weight:500;line-height:1.6;margin:10px 0 12px}
+.fig{font:500 14px/1.9 var(--mono);background:var(--soft);border-radius:10px;padding:10px 14px;margin:-4px 0 12px;overflow-x:auto;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin:-6px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px;line-height:1.5;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--violet-soft)}
+.opt:disabled{cursor:default}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:500 13px var(--mono);background:var(--soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);color:var(--bg)}
+.exp{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:15px}
+.exp h3{margin:0 0 6px;font-size:15px}
+.exp p{margin:0 0 8px}
+.exp ul{margin:0 0 8px;padding-left:1.2em}
+.exp .eq{font:500 14px/1.8 var(--mono);background:var(--soft);border-radius:8px;padding:6px 10px;overflow-x:auto;white-space:nowrap;margin:0 0 8px}
+.exp-foot{display:flex;justify-content:flex-end}
+.empty{text-align:center;color:var(--muted);padding:40px 16px;border:1px dashed var(--line);border-radius:16px}
+footer{font-size:13px;color:var(--muted);padding-block:0 32px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.card{padding:16px}.stem{font-size:16px}.spacer{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="hero band">
+  <div class="wrap">
+    <h1>藥物分析國考題庫</h1>
+    <div class="chap" role="tablist" aria-label="章節" id="chap"></div>
+    <p id="sub"></p>
+    <div class="stats">
+      <div class="stat"><b id="sDone">0</b><span>已作答</span></div>
+      <div class="stat"><b id="sRight">0</b><span>答對</span></div>
+      <div class="stat"><b id="sRate">–</b><span>正確率</span></div>
+    </div>
+    <div class="burette" aria-hidden="true"><i id="fill"></i></div>
+    <div class="burette-cap"><span id="capL"></span><span id="capR"></span></div>
+  </div>
+</header>
+
+<div class="bar band">
+  <div class="wrap tools">
+    <div class="seg" role="group" aria-label="篩選題目">
+      <button id="fAll" data-f="all" aria-pressed="true">全部</button>
+      <button id="fTodo" data-f="todo" aria-pressed="false">未作答</button>
+      <button id="fWrong" data-f="wrong" aria-pressed="false">答錯</button>
+    </div>
+    <select id="tagSel" aria-label="主題"></select>
+    <select id="srcSel" aria-label="題目來源"></select>
+    <button class="btn" id="orderBtn">隨機排序</button>
+    <span class="spacer"></span>
+    <span class="count" id="count"></span>
+    <button class="btn" id="resetBtn">清除紀錄</button>
+    <span id="resetAsk" hidden><button class="btn warn" id="resetYes">確定清除</button> <button class="btn" id="resetNo">取消</button></span>
+  </div>
+</div>
+
+<main class="band">
+  <div class="wrap">
+    <details class="sheet" id="sheet"></details>
+    <div class="list" id="list"></div>
+  </div>
+</main>
+<footer class="band"><div class="wrap">題目整理自藥師國考歷屆試題、課程講義中的練習題及老師提供的練習題，解析對照課程講義。標示「AI 推定」的題目，原始資料沒有附答案，由 AI 對照講義判斷。作答紀錄存在這台裝置的瀏覽器中；登入後會同步到帳號。</div></footer>
+
+<script src="fat.js"></script>
+<script src="ex.js"></script>
+<script>
+{
+const NAQ=[
+{y:115,n:2,t:'app',a:3,s:'下列何種化合物不適用非水酸滴定法進行含量測定？',o:['ethylenediamine','sodium citrate','stanozolol','secobarbital'],
+e:'<p>「非水酸滴定」是用 HClO₄（酸）當滴定液，測定的是<b>弱鹼</b>。</p><ul><li>Secobarbital 是巴比妥類，結構中的醯亞胺讓它呈<b>弱酸性</b>，要改用 CH₃ONa 的非水鹼滴定。</li><li>乙二胺是胺；檸檬酸鈉是有機酸鈉鹽（講義列為適用藥品）；stanozolol 含吡唑環，有弱鹼性。三者都能被 HClO₄ 滴定。</li></ul>'},
+{y:115,n:1,t:'app',a:3,s:'下列各類化合物，何者最不適合以非水鹼滴定法分析？',o:['羧酸','烯醇','酚','四級銨鹽'],
+e:'<p>非水鹼滴定用 CH₃ONa 滴定<b>弱酸</b>，樣品必須有可以給出的質子。羧酸、烯醇、酚都有酸性氫。</p><p>四級銨鹽（R₄N⁺）沒有可解離的質子，不會和 CH₃ONa 反應。</p>'},
+{y:114,n:2,t:'sol',a:2,s:'下列何者不是非水滴定分析中常見之溶劑？',o:['丙酸','氯仿','硝酸','嗎福林（morpholine）'],
+e:'<p>講義的溶劑分類：</p><ul><li>酸性溶劑：醋酸、甲酸、<b>丙酸</b>、乙酐</li><li>非質子性溶劑：苯、dioxane、<b>氯仿</b>、丙酮</li><li>鹼性溶劑：正丁胺、乙二胺、<b>嗎福林</b>、DMF、吡啶</li></ul><p><b>硝酸</b>是強酸的水溶液，不是非水溶劑。</p>'},
+{y:114,n:1,t:'ind',a:3,s:'進行弱酸樣品的非水滴定分析時，下列何種指示劑不適用？',o:['偶氮紫（azo violet）','瑞香酚藍（thymol blue）','對羥偶氮苯（p-hydroxyazobenzene）','結晶紫（crystal violet）'],
+e:'<p>弱酸要用非水<b>鹼</b>滴定，指示劑是偶氮紫、瑞香草藍、對羥偶氮苯這類。</p><p><b>結晶紫</b>是弱鹼用 HClO₄ 滴定時的指示劑，終點由紫色變翡翠綠（講義 p.17、p.23）。</p>'},
+{y:113,n:2,t:'tit',a:0,s:'使用非水滴定法定量弱鹼藥物時，一般使用強酸做為滴定液，最常與下列何者搭配？',o:['乙酸','水楊酸','苯甲酸','硫酸氫鈉'],
+e:'<p>標準組合是 <b>HClO₄ 溶於冰醋酸</b>。冰醋酸接受質子的能力比水弱，HClO₄ 在其中的給質子能力更強，弱鹼也能被完全滴定（區別效應）。</p>'},
+{y:112,n:1,t:'tit',a:0,s:'下列四種鹼在正丁胺中的鹼性強度，由高至低的順序何者正確？①CH₃OLi　②CH₃ONa　③CH₃OK　④NH₂CH₂CH₂ONa',o:['④③②①','③②①④','③④①②','④①②③'],
+e:'<ul><li><b>胺基乙醇鈉（④）鹼性最強</b>，用來滴定極弱的酸。</li><li>甲醇鹽：<b>K ＞ Na ＞ Li</b>。陽離子越大，和 CH₃O⁻ 的結合越鬆，CH₃O⁻ 越「自由」，鹼性越強。</li></ul><p>所以順序是 ④ ＞ ③ ＞ ② ＞ ①。</p>'},
+{y:111,n:2,t:'app',a:0,s:'下列何者不能用無水滴定法進行含量測定？',o:['prednisolone','L-DOPA','codeine','phenobarbital'],
+e:'<ul><li><b>Prednisolone</b> 是類固醇，沒有明顯的酸性或鹼性基團，無法做酸鹼滴定。</li><li>L-DOPA、codeine 有胺基，可用 HClO₄ 滴定。</li><li>Phenobarbital 是弱酸，可用 CH₃ONa 滴定。</li></ul>'},
+{y:111,n:2,t:'app',a:1,s:'有關檸檬酸鹼金屬鹽分析之敘述，下列何者錯誤？',o:['可將樣品熾灼成鹼金屬之氧化物和碳酸鹽','將熾灼後所形成之碳酸鹽以直接滴定法測定','可用過氯酸之非水滴定法測定','使用非水滴定法測定不需預先將樣品熾灼'],
+e:'<p>檸檬酸鹽熾灼後會變成碳酸鹽。碳酸鹽和酸反應會放出 CO₂，終點不明顯，所以要<b>加入過量標準酸，再用鹼反滴定</b>，不是直接滴定。</p><p>改用 HClO₄ 非水滴定時，檸檬酸根本身就能被滴定，不需要先熾灼。</p>'},
+{y:110,n:2,t:'ind',a:0,s:'下列何種指示劑常用於弱酸的非水滴定分析？',o:['偶氮紫（azo violet）','孔雀石綠（malachite green）','結晶紫（crystal violet）','喹哪啶紅（quinaldine red）'],
+e:'<p><b>偶氮紫</b>用於弱酸的非水鹼滴定（正丁胺為溶劑），終點由紫色變藍色。</p><p>孔雀石綠、結晶紫、喹哪啶紅都是測弱鹼用的。</p>'},
+{y:110,n:2,t:'tit',a:1,s:'在非水滴定時，下列何者最常用於配置 0.1 N 的過氯酸試劑？',o:['98% 過氯酸','70% 過氯酸水溶液','1 N 過氯酸水溶液','1 N 過氯酸甲醇溶液'],
+e:'<p>講義 p.21：過氯酸以 <b>70.0–72.0%</b> 的形式儲存，以防止自發性爆炸。配製時取 8.50 mL 溶於冰醋酸，再加乙酐吸去帶入的水。</p>'},
+{y:110,n:1,t:'app',a:1,s:'以非水滴定法進行 neostigmine bromide 含量分析時，可加入何種試劑來避免溴離子之干擾？',o:['乙酸','乙酸汞','硝基苯','乙酐'],
+e:'<p><b>乙酸汞</b>會和 Br⁻ 形成不解離的 HgBr₂，同時釋出等量的醋酸根，醋酸根再被 HClO₄ 滴定（講義 p.23）。</p><div class="eq">Hg(CH₃COO)₂ + 2 Br⁻ → HgBr₂ + 2 CH₃COO⁻</div>'},
+{y:110,n:1,t:'pri',a:0,s:'下列關於非水滴定法的敘述，何者錯誤？',o:['當酸性化合物的 pKa ＜ 4 時，可使用本法進行測定','可用於滴定弱酸性或弱鹼性的化合物','須使用可以溶解檢品的有機溶劑','常用過氯酸之乙酸溶液滴定弱鹼性化合物'],
+e:'<p>pKa ＜ 4 的酸已經夠強，在水中就能直接滴定。需要非水滴定的是<b>很弱</b>的酸鹼：講義 p.2 的條件是 Ka 或 Kb ＜ 10⁻⁶，也就是 pKa ＞ 6。</p>'},
+{y:109,n:2,t:'ind',a:3,s:'下列何者不是非水滴定法中常用之指示劑？',o:['結晶紫（crystal violet）','孔雀石綠（malachite green）','瑞香酚酞（thymolphthalein）','鐵明礬（ferric ammonium sulfate）'],
+e:'<p><b>鐵明礬</b>是沉澱滴定 Volhard 法（以 SCN⁻ 滴定 Ag⁺）的指示劑，不用在非水滴定。</p>'},
+{y:109,n:2,t:'tit',a:0,s:'下列何者為苯二甲酸氫鉀（potassium biphthalate）在非水滴定實驗中的用途？',o:['非水酸滴定實驗中的一級標準鹼','非水酸滴定實驗中的一級標準酸','非水鹼滴定實驗中的一級標準鹼','非水鹼滴定實驗中的一級標準酸'],
+e:'<p>KHP 用來標定 HClO₄。在冰醋酸中，鄰苯二甲酸氫根會<b>接受</b> HClO₄ 的質子，表現為<b>鹼</b>，所以是「非水酸滴定的一級標準鹼」。</p><p>注意：在水溶液中，KHP 是標定 NaOH 的一級標準<b>酸</b>，角色剛好相反。</p>'},
+{y:109,n:1,t:'app',a:2,s:'下列何者為 cocaine hydrochloride 在中華藥典第七版中的含量測定法？',o:['毛細管電泳法','核磁共振法','非水滴定法','氣相層析法'],
+e:'<p>鹽酸古柯鹼是生物鹼的鹽酸鹽，溶於冰醋酸、加醋酸汞去除 Cl⁻ 後，以 HClO₄ <b>非水滴定</b>。</p>'},
+{y:109,n:1,t:'tit',a:3,s:'欲製備及標定以 0.1 N 過氯酸試劑用於非水滴定分析時，不需要下列何者？',o:['冰醋酸','乙酐','鄰苯二甲酸氫鉀','90% 過氯酸'],
+e:'<ul><li>冰醋酸：溶劑</li><li>乙酐：吸收水分 (CH₃CO)₂O + H₂O → 2 CH₃COOH</li><li>KHP：標定用的一級標準品</li></ul><p>過氯酸用的是 <b>70–72%</b>，不是 90%。</p>'},
+{y:108,n:2,t:'tit',a:2,s:'下列何者為非水滴定法最常用的酸滴定液？',o:['乙酸','鹽酸','過氯酸','苯甲酸'],
+e:'<p><b>過氯酸</b>。在冰醋酸中酸性最強，共軛鹼 ClO₄⁻ 的負電荷分散在四個氧上，非常穩定，不會搶回質子（講義 p.13）。</p>'},
+{y:108,n:2,t:'ind',a:0,s:'下列何者為弱鹼的非水滴定時最常用的指示劑？',o:['結晶紫（crystal violet）','酚酞（phenolphthalein）','甲基紅（methyl red）','瑞香酚藍（thymol blue）'],
+e:'<p><b>結晶紫</b>：滴定由紫色變成翡翠綠。也叫龍膽紫（gentian violet）。</p>'},
+{y:108,n:1,t:'app',a:0,s:'下列何種滴定法最適合作為 chlorpromazine（MW = 318；pKa = 9.3；Sol(H₂O) = 2.55 mg/L）的定量分析法？',o:['非水滴定法','沉澱滴定法','酸滴定法','鹼滴定法'],
+e:'<p>Chlorpromazine 是弱鹼（pKa 9.3），而且水溶度只有 2.55 mg/L，幾乎不溶於水，在水中無法滴定。改用冰醋酸溶解、HClO₄ <b>非水滴定</b>。講義也把它列為適用藥品。</p>'},
+{y:107,n:2,t:'app',a:2,s:'chlorhexidine 的理化性質為：pKa = 10.8；Sol(H₂O) = 0.8 μg/mL，下列何者為其最適當之定量分析法？',note:'原題附有 chlorhexidine 結構圖，此處省略。',o:['酸滴定法','鹼滴定法','非水滴定法','沉澱滴定法'],
+e:'<p>Chlorhexidine 是含雙胍基的鹼，但水溶度只有 0.8 μg/mL，幾乎不溶於水，所以用<b>非水滴定</b>。</p>'},
+{y:107,n:2,t:'pri',a:1,s:'在乙酸溶液中，下列何者的酸性最強？',o:['鹽酸','過氯酸','硫酸','硝酸'],
+e:'<p>冰醋酸中的酸性：<b>HClO₄</b> ＞ HI ＞ HBr ＞ H₂SO₄ ＞ HCl ＞ HNO₃（講義 p.9）。</p><p>在水中這些強酸都完全解離、看不出差別（水平效應）；冰醋酸接受質子的能力弱，差異就顯現出來（區別效應）。</p>'},
+{y:107,n:2,t:'sol',a:2,s:'下列何者可做為非水滴定法的溶劑？',o:['藥用酒精','絕對酒精','冰醋酸','純水'],
+e:'<p><b>冰醋酸</b>是最常用的非水溶劑（酸性溶劑）。藥用酒精含水，純水當然不行。</p>'},
+{y:107,n:1,t:'pri',a:2,s:'在 levodopa 的非水滴定分析反應中，下列何者為該反應之共軛酸？',o:['perchloric acid','sulfuric acid','acetic acid','hydrochloric acid'],
+e:'<p>HClO₄ 溶在冰醋酸中，先把質子交給醋酸，形成醋酸的共軛酸 <b>CH₃COOH₂⁺</b>（acetonium），再由它把質子交給 levodopa：</p><div class="eq">HClO₄ + CH₃COOH → CH₃COOH₂⁺ + ClO₄⁻</div><div class="eq">CH₃COOH₂⁺ + levodopa → levodopa-H⁺ + CH₃COOH</div><p>所以這個反應中的共軛酸是由 acetic acid 形成的。</p>'},
+{y:106,n:2,t:'app',a:2,s:'Chlorhexidine acetate（pKa = 10.8；Sol(H₂O) = 19 mg/mL）為漱口藥水的主要成分，若以滴定法進行其含量分析時，下列何者最合適？',note:'原題附有結構圖，此處省略。',o:['酸滴定法','鹼滴定法','非水滴定法','沉澱滴定法'],
+e:'<p>雖然它溶於水，但 chlorhexidine 已經以鹽的形式存在。在水中要滴定的是醋酸根，而醋酸根在水中鹼性太弱，終點不明顯。</p><p>溶在冰醋酸後，<b>醋酸鹽可以直接用 HClO₄ 滴定</b>，不需要加醋酸汞。</p>'},
+{y:106,n:2,t:'ind',a:1,s:'下列指示劑何者不適合用於弱鹼的非水滴定分析？',o:['crystal violet','thymol blue','malachite green','quinaldine red'],
+e:'<p><b>Thymol blue</b>（瑞香草藍）是弱酸非水鹼滴定用的指示劑（DMF 為溶劑）。另外三個都用於弱鹼。這也是講義 p.32 的練習題。</p>'},
+{y:106,n:1,t:'app',a:1,s:'滴定分析 phenylephrine HCl 的定量反應式如下，此滴定法為下列何者？',fig:'R–NH₂⁺CH₃ Cl⁻ → R–NH₂⁺CH₃ + Cl⁻<br>Hg(CH₃COO)₂ + 2 Cl⁻ → HgCl₂ + 2 CH₃COO⁻<br>2 CH₃COOH₂⁺ + 2 CH₃COO⁻ → 4 CH₃COOH',o:['酸滴定法','非水滴定法','沉澱滴定法','EDTA 螯合滴定法'],
+e:'<p>反應式出現了<b>醋酸汞</b>和 <b>CH₃COOH₂⁺</b>，是「HClO₄／冰醋酸滴定鹽酸鹽」的典型寫法：</p><ul><li>醋酸汞把 Cl⁻ 變成不解離的 HgCl₂，並釋出醋酸根。</li><li>HClO₄ 在冰醋酸中形成 CH₃COOH₂⁺，把醋酸根中和成醋酸。滴定掉的醋酸根量等於藥物的量。</li></ul><p>HgCl₂ 只是排除干擾，定量不是靠沉澱，所以不是沉澱滴定。</p>'},
+{y:106,n:1,t:'tit',a:2,s:'下列何者為非水滴定法中最常用的鹼？',o:['NaOH','KOH','CH₃ONa','NH₃'],
+e:'<p><b>甲醇鈉 CH₃ONa</b>，由金屬鈉溶於甲醇製得，以苯稀釋，用苯甲酸標定。貯存時要避免水分和 CO₂（講義 p.27）。</p>'},
+{y:105,n:2,t:'app',a:3,s:'以酸滴定分析法測定水楊酸鈉錠的含量時，為了移除滴定時所產生的水楊酸，以避免中和反應之逆反應，需加入下列何者？',o:['乙醇','丙酮','乙酸','乙醚'],
+e:'<p>用 HCl 滴定水楊酸鈉時會生成水楊酸。加入<b>乙醚</b>，把水楊酸萃取到乙醚層，讓它離開水層，反應就不會逆向進行，終點才明顯。</p>'},
+{y:105,n:2,t:'sol',a:2,s:'下列何種溶媒不適用於非水滴定之鹼滴定法？',o:['吡啶（pyridine）','正丁胺（n-butylamine）','乙酐（acetic anhydride）','嗎呋啉（morpholine）'],
+e:'<p>非水鹼滴定（測弱酸）要用<b>鹼性</b>溶劑：吡啶、正丁胺、嗎福林都是。</p><p><b>乙酐</b>偏酸性，用在非水酸滴定中吸水。</p>'},
+{y:105,n:2,t:'app',a:3,s:'定量 lithium methoxide（pKa = 15.2；Sol(MeOH) = 14.4% w/w），下列滴定法何者最適當？',o:['酸滴定法','鹼滴定法','沉澱滴定法','非水滴定法'],
+e:'<p>選<b>非水滴定法</b>，理由有兩點：</p><ol><li><b>遇水劇烈反應</b>：甲醇鋰對水非常敏感，遇水會劇烈水解並放熱：<div class="eq">CH₃OLi + H₂O → CH₃OH + LiOH</div>生成的 LiOH 還會吸收空氣中的 CO₂ 變成 Li₂CO₃。在水中滴定時，檢品在操作過程中已經變質，結果不準確。</li><li><b>題目給的甲醇溶解度</b>：Sol(MeOH) = 14.4% w/w，表示它能溶在甲醇這類<b>非水溶劑</b>中。可以直接在無水條件下溶解，再用非水系的標準酸（例如過氯酸冰醋酸液）滴定。</li></ol><p>pKa = 15.2 是共軛酸甲醇的 pKa，說明 CH₃O⁻ 是強鹼，可以用酸來滴定；但因為不能接觸水，所以要在非水系統中進行。</p>'},
+{y:105,n:1,t:'pri',a:1,s:'下列酸在非水溶劑中的酸性強度順序，何者正確？',o:['H₂SO₄ ＞ HClO₄ ＞ HCl','HClO₄ ＞ HCl ＞ HNO₃','H₂SO₄ ＞ HCl ＞ HBr','HClO₄ ＞ HNO₃ ＞ H₂SO₄'],
+e:'<p>冰醋酸中：HClO₄ ＞ HI ＞ HBr ＞ H₂SO₄ ＞ HCl ＞ HNO₃。只有 <b>HClO₄ ＞ HCl ＞ HNO₃</b> 符合。</p>'},
+{y:105,n:1,t:'sol',a:3,s:'某檢品中同時含有 sulfanilamide 和 sulfathiazole 兩種成分，若要以非水滴定選擇性分析 sulfathiazole 的含量，下列何種「指示劑／溶劑」組合最適合？',o:['Azo violet／butylamine','Azo violet／DMF','Thymol blue／butylamine','Thymol blue／DMF'],
+e:'<p>要<b>只</b>測 sulfathiazole，就用<b>弱鹼性</b>溶劑 DMF：只有酸性較強的 sulfathiazole 會和 CH₃ONa 反應（講義 p.30）。DMF 搭配<b>瑞香草藍</b>（講義 p.29）。</p><p>正丁胺鹼性強，兩種成分都會反應，用來測總量（見 104 年第 2 次）。</p>'},
+{y:104,n:2,t:'sol',a:0,s:'在非水滴定實驗分析 sulfanilamide 和 sulfathiazole 的總含量時，下列何種「指示劑／溶劑」組合最適合？',o:['Azo violet／butylamine','Azo violet／DMF','Thymol blue／butylamine','Thymol blue／DMF'],
+e:'<p>要測<b>總量</b>，用強鹼性溶劑<b>正丁胺</b>，sulfanilamide 和 sulfathiazole 都會反應。正丁胺搭配<b>偶氮紫</b>，終點由紫變藍。</p><p>這也是講義 p.32 的練習題。</p>'},
+{y:103,n:2,t:'app',a:3,s:'下列何者不適宜以過氯酸為滴定液之非水滴定法測定其含量？',o:['Adrenaline bitartrate','Diazepam','Morphine hydrochloride','Secobarbital'],
+e:'<p>HClO₄ 只能滴定鹼。<b>Secobarbital</b> 是弱酸，要用 CH₃ONa。</p><p>Adrenaline 是胺；diazepam 是弱鹼（冰醋酸對它有水平效應）；morphine HCl 加醋酸汞後可以滴定。</p>'},
+{y:101,n:2,t:'pri',a:2,s:'在非水酸滴定法中，避免濕氣干擾滴定的原因，係因水表現出何種特性之故？',o:['弱酸性','強酸性','弱鹼性','強鹼性'],
+e:'<p>水是兩性物質。在 HClO₄ 滴定弱鹼時，水接受質子的能力比待測的弱鹼還強，會和檢品<b>搶 HClO₄ 的質子</b>，使終點不明顯（講義 p.5、p.7）。這時水表現的是<b>弱鹼性</b>。</p>'},
+{y:101,n:2,t:'ind',a:0,s:'下列有關弱鹼性物質之非水滴定的敘述，何者錯誤？',o:['結晶紫為弱酸，故可當指示劑','鹼性物質之鹽酸鹽，滴定前應加醋酸汞','鹼性物質之醋酸鹽溶於冰醋酸後，可直接滴定','醋酸酐可除去滴定液過氯酸中的水分'],
+e:'<p>結晶紫是<b>鹼性</b>染料，在強酸中被質子化而變色，不是弱酸。</p><ul><li>(B) 正確：醋酸汞去除 Cl⁻ 干擾。</li><li>(C) 正確：醋酸根在冰醋酸中可直接被滴定。</li><li>(D) 正確：(CH₃CO)₂O + H₂O → 2 CH₃COOH。</li></ul>'},
+{y:101,n:2,t:'sol',a:1,s:'含 N-烷基取代物之磺胺類藥物，以非水滴定法測其含量時，其最適當之溶媒為：',o:['苯','乙二胺','吡啶','冰醋酸'],
+e:'<p>磺胺類是弱酸，用 CH₃ONa 滴定，要選<b>鹼性</b>溶劑。N-烷基取代會讓磺醯胺 N–H 的酸性變得更弱，需要<b>強鹼性</b>溶劑<b>乙二胺</b>，才能把它的酸性「放大」到可以滴定。</p><p>吡啶、DMF 是弱鹼性溶劑，只適用於酸性較強的雜環取代磺胺，例如 sulfathiazole。</p>'},
+{y:100,n:2,t:'pri',a:2,s:'下列有關非水滴定之敘述，何者錯誤？',o:['主要用於水溶液中之呈弱酸鹼性化合物之中和滴定','中和反應之當量點先藉由電位計求出，再選指示劑','使用非質子性溶劑（aprotic solvent），主要為增加檢品之鹼性度','過氯酸於冰醋酸溶液中之親質子性（protophilic）比鹽酸小，故酸度比鹽酸大'],
+e:'<p>非質子性溶劑（苯、氯仿、dioxane）不能給出也不能接受質子，是<b>惰性</b>的，用來稀釋、幫助溶解、讓終點更明顯，<b>不會</b>增加檢品的鹼性。能提高弱鹼鹼性的是冰醋酸這類酸性溶劑。</p><p>(B) 正確：電位法比指示劑準確，先用電位法確定當量點，再選在該點變色的指示劑（講義 p.5）。</p>'}
+];
+const IOD=[
+{y:115,n:1,t:'ind',a:3,s:'下列有關澱粉指示劑的敘述，何者錯誤？',o:['澱粉粒於熱水中崩解，產物之一為β-amylose','溶液中有高濃度碘存在時，須待黃色幾乎消失時，才可加入指示劑','在弱酸性環境中有較佳的靈敏度','最適合之反應溫度為 30 ℃'],
+e:'<ul><li>(A) 正確：澱粉在熱水中分成 <b>β-amylose</b>（直鏈，可溶，與 I₃⁻ 呈深藍色）和 α-amylose（支鏈，與碘呈紅紫色）。</li><li>(B) 正確：碘濃度高時先加澱粉，大量碘被澱粉包住不易釋出，終點會拖延。</li><li>(C) 正確：微酸性下 I₃⁻ 穩定。</li><li>(D) <b>錯</b>：溫度升高時澱粉–碘錯合物會解離，藍色變淡、靈敏度下降。應在室溫以下（25 ℃ 以下）操作。</li></ul>'},
+{y:113,n:2,t:'dir',a:3,s:'下列何種化合物適合以碘直接滴定法（iodimetry）分析？',o:['methyl para-hydroxybenzoate','methyl benzoate','liquefied phenol','ascorbic acid'],
+e:'<p>碘直接滴定法（碘量法）測的是<b>還原劑</b>：待測物把 I₂ 還原成 I⁻。抗壞血酸的烯二醇結構很容易被 I₂ 氧化。</p><div class="eq">C₆H₈O₆（抗壞血酸）+ I₂ → C₆H₆O₆（去氫抗壞血酸）+ 2 HI</div><p>另外三個是酯類或酚類，不會被 I₂ 定量氧化。（中華藥典效價：每 mL 0.1 N I₂ ≡ 8.806 mg 抗壞血酸）</p>'},
+{y:111,n:2,t:'idm',a:1,s:'中華藥典記載的甲氧基測定係以滴定法進行，其步驟包括加入氫碘酸煮沸生成碘甲烷，再經溴氧化生成碘酸，最後以下列何種溶液進行滴定？',o:['過錳酸鉀溶液','硫代硫酸鈉溶液','氯化鈉溶液','過氯酸之乙酸溶液'],
+e:'<div class="eq">ROCH₃ + HI → CH₃I + ROH</div><div class="eq">CH₃I + 3 Br₂ + 3 H₂O → CH₃Br + 5 HBr + HIO₃</div><div class="eq">IO₃⁻ + 5 I⁻ + 6 H⁺ → 3 I₂ + 3 H₂O</div><p>最後生成的 I₂ 用 <b>Na₂S₂O₃</b> 滴定，屬於碘定法。滴定前必須先除去多餘的 Br₂。每個 OCH₃ 對應 6 個電子，效價 = 0.1 × 31 ÷ 6 = 0.516 mg/mL。</p>'},
+{y:111,n:2,t:'ext',a:2,s:'關於生物鹼的分析試劑與其主成分之配對，下列何者正確？',o:["Valser's reagent－mercuric chloride","Wagner's reagent－mercuric iodide","Mayer's reagent－mercuric potassium iodide","Liebermann reagent－iodine solution"],
+e:'<p>常見的生物鹼沉澱試劑：</p><ul><li><b>Mayer\'s</b>：碘化汞鉀（K₂HgI₄，mercuric potassium iodide），白色或乳白色沉澱。</li><li><b>Valser\'s</b>：也是碘化汞鉀溶液（配法不同），不是氯化汞。</li><li><b>Wagner\'s</b>：碘–碘化鉀溶液（I₂/KI），棕色沉澱。</li><li><b>Dragendorff\'s</b>：碘化鉍鉀，橙紅色沉澱。</li></ul><p>Liebermann 試劑是濃硫酸加亞硝酸鈉，用於酚類與固醇的呈色反應，不是碘液。</p>'},
+{y:110,n:2,t:'ind',a:2,s:'有關以澱粉做為指示劑之敘述，下列何者錯誤？',o:['於微酸性環境中靈敏度較大','強電解質溶液會使其靈敏度降低','可用於高濃度碘之滴定，於滴定前加入','因澱粉液易變質，須每日新鮮配製'],
+e:'<p>(C) 錯：碘濃度高時不可在滴定前加澱粉。大量 I₂ 會和澱粉形成不易解離的錯合物，終點延遲、結果偏差。應等到溶液變成<b>淡黃色（接近終點）</b>才加。</p><p>(A)(B)(D) 都正確：澱粉液容易被微生物分解，要新鮮配製。</p>'},
+{y:104,n:2,t:'ext',a:3,s:'下列何者不適宜作為生物鹼之檢測試劑？',o:['Iodine TS','Mercuric iodide TS','Mercuric potassium iodide TS','Potassium iodide TS'],
+e:'<p>生物鹼是含氮的鹼，能和<b>重金屬錯離子或多碘離子</b>形成難溶的鹽：</p><ul><li>Iodine TS（I₃⁻，Wagner 型）：棕色沉澱</li><li>Mercuric iodide TS、Mercuric potassium iodide TS（Mayer\'s，HgI₄²⁻）：白色沉澱</li></ul><p>單純的 <b>KI</b> 只提供 I⁻，不會和生物鹼形成沉澱，所以不能當檢測試劑。</p>'},
+{y:104,n:2,t:'ext',a:0,s:'在利用硝酸銀進行錠劑中aminophylline含量的滴定分析時，下列何者最適合做為指示劑？',o:['Ferric ammonium sulfate TS','Mercuric iodide TS','Methyl red TS','Starch TS'],
+e:'<p>Aminophylline = 茶鹼 + 乙二胺。茶鹼的 N–H 有弱酸性，在氨性溶液中和<b>過量</b> AgNO₃ 形成茶鹼銀沉澱。濾除沉澱後，濾液用 HNO₃ 酸化，剩下的 Ag⁺ 以 <b>NH₄SCN 反滴定</b>（Volhard 法）。</p><div class="eq">Ag⁺ + SCN⁻ → AgSCN↓　　Fe³⁺ + SCN⁻ → Fe(SCN)²⁺（紅色，終點）</div><p>所以指示劑是硫酸鐵銨（ferric ammonium sulfate）。這題是沉澱滴定，不屬於碘量法；因為選項有澱粉，搜尋時一起出現。</p>'},
+{y:102,n:2,t:'ext',a:2,s:'有關碘酸鉀滴定法之敘述，下列何者錯誤？',o:['需在高濃度鹽酸下進行','此滴定法主要是用於碘化物的滴定','滴定終點用澱粉試液當指示劑','用少量氰化鉀，在1 N鹽酸下亦能進行滴定'],
+e:'<p>碘酸鉀法（Andrews 法）在<b>高濃度 HCl</b>（約 4 N 以上）中進行，碘最後變成 ICl：</p><div class="eq">IO₃⁻ + 2 I⁻ + 6 H⁺ + 3 Cl⁻ → 3 ICl + 3 H₂O</div><p>滴定中先生成 I₂，再被氧化成無色的 ICl。終點是看<b>氯仿層的紫色消失</b>，不用澱粉：強酸會破壞澱粉，ICl 也不和澱粉呈色。所以 (C) 錯。</p><p>(D) 正確：加 KCN 時生成 ICN（Lang 法），在 1 N HCl 就能進行。</p>'},
+{y:102,n:1,t:'ind',a:2,s:'有關澱粉試液作為碘量法之指示劑的敘述，下列何者錯誤？',o:['用箭薯澱粉（arrowroot starch）配製者最佳，因其富含β-amylose水溶性最好','當碘濃度高時，使用澱粉試液呈色時可逆性不好','溫度高低不會影響其變色的敏感度','不宜使用於酸性過強的檢品溶液'],
+e:'<p>(C) 錯：溫度升高，澱粉–碘錯合物解離，<b>靈敏度下降</b>。</p><ul><li>(A) 正確：箭薯（或馬鈴薯）澱粉富含可溶的 β-amylose。</li><li>(B) 正確：碘濃度高時，碘被澱粉牢牢包住，藍色不易退去。</li><li>(D) 正確：強酸會使澱粉水解，失去指示作用。</li></ul>'},
+{y:101,n:1,t:'ext',a:0,s:'以碘酸鉀定量時，於高濃度的鹽酸影響下生成氯化碘，此時溶液中常加入氯仿，其目的為：',o:['使滴定終點易於觀察','使氯化碘還原為碘','使氯化碘形成ICl₂⁻錯離子','促進氯化碘的生成'],
+e:'<p>滴定過程中先出現 I₂，I₂ 溶進氯仿呈<b>紫色</b>。繼續滴入 KIO₃，I₂ 被氧化成無色的 ICl，氯仿層紫色消失即為終點。所以氯仿是用來<b>觀察終點</b>的。</p><p>ICl 和 Cl⁻ 形成 ICl₂⁻ 是高濃度 HCl 的作用，不是氯仿的作用。</p>'},
+{t:'idm',a:1,s:'下列何種藥的含量，不能採用碘定法（iodometry）測定？',o:['檸檬酸鐵（ferric citrate）','抗壞血酸鈉（Na-ascorbate）','甲狀腺（thyroid）','次氯酸鈉（Na-hypochlorite）'],
+e:'<p>碘定法（間接法）用於<b>氧化劑</b>：氧化劑把過量的 KI 氧化成 I₂，再用 Na₂S₂O₃ 滴定。</p><ul><li>Fe³⁺、NaClO 都是氧化劑。</li><li>甲狀腺灰化後的 I⁻ 經 Br₂ 氧化成 IO₃⁻，再和 KI 反應釋出 I₂。</li></ul><p><b>抗壞血酸鈉</b>是還原劑，要用 I₂ 標準液直接滴定，屬於碘量法（中華藥典效價 9.905 mg/mL）。</p>'},
+{t:'ind',a:3,s:'應用碘量分析法，以澱粉為指示劑，在下列何種情況下，其靈敏度較大？',o:['溫度超過 25 ℃','於強電解質溶液中','於有機溶媒中','於酸性溶液中'],
+e:'<ul><li>(A) 溫度高，澱粉和 I₃⁻ 的錯合物會解離，藍色變淡。</li><li>(B) 強電解質會破壞澱粉–I₃⁻ 錯合物的結構。</li><li>(C) 澱粉是親水性的，在有機溶媒中無法形成藍色錯合物。</li><li>(D) <b>酸性</b>環境可以抑制 I₂ 變成 IO⁻、IO₃⁻，I₃⁻ 穩定存在，藍色最明顯。</li></ul><p>（Ash and Water 講義 p.47）</p>'},
+{t:'cal',a:0,s:'以 0.1 N HCl 溶液滴定某鹼性化合物（MW = 74.09，1 M = 2 N），則 0.1 N HCl 對此化合物之效價（mg/mL）為：',o:['3.71','7.41','14.82','74.09'],
+e:'<p>1 M = 2 N，表示價數 n = 2，當量 Ea = 74.09 ÷ 2 = 37.05。</p><div class="eq">W = N × V × Ea = 0.1 × 0.001 L × 37.05 = 0.003705 g = 3.71 mg</div><p>效價是指「每 1 mL 標準液相當於多少 mg 的待測物」。</p>'},
+{t:'std',a:2,s:'0.1 N 硫代硫酸鈉液配製後，以重鉻酸鉀做一次標準品（primary standard）標定之，下列敘述何者錯誤？',o:['在酸性下重鉻酸鉀與碘化鉀作用生成碘','由反應生成之碘以配製的硫代硫酸鈉滴定到藍色褪去','碳酸氫鈉與酸生成二氧化碳，可增加碘在水中溶解度','終點呈現淡綠色是因三價鉻離子'],
+e:'<p>NaHCO₃ 和酸反應產生 CO₂，作用是<b>排擠空氣、降低 O₂</b>，避免 HI 被空氣氧化成 I₂。增加碘溶解度的是 KI（形成 I₃⁻），不是 CO₂。</p><div class="eq">K₂Cr₂O₇ + 6 KI + 14 HCl → 3 I₂ + 2 CrCl₃ + 8 KCl + 7 H₂O</div><p>終點時澱粉的深藍色消失，剩下 Cr³⁺ 的淡綠色。（Iodimetry 講義 p.7–8）</p>'},
+{t:'dir',a:1,s:'甲硫胺酸（Methionine）的含量測定可用何種方法？',o:['亞砷酸鉀液直接滴定','以硫代硫酸鈉液反滴定過量碘液','以碘液反滴定過量硫代硫酸鈉液','硫代硫酸鈉液直接滴定'],
+e:'<p>做法：甲硫胺酸 300 mg 加水、K₂HPO₄ 和 KH₂PO₄（緩衝到 pH ≈ 7）、KI 2 g，再加入<b>過量</b>的 0.1 N I₂ 50 mL。硫原子被 I₂ 氧化後，剩下的 I₂ 用 <b>Na₂S₂O₃ 反滴定</b>，接近終點時加澱粉。</p><div class="eq">效價 = 0.1 × 0.001 × 149.21 ÷ 2 = 7.461 mg/mL</div>'},
+{t:'std',a:0,s:'以亞砷酸鉀液直接滴定碘液的分析中，加入碳酸氫鉀的目的下列何者是錯誤的？',o:['使溶液變成酸性','使溶液維持在 pH 9 附近','碳酸氫鉀會中和反應生成之 HI','使亞砷酸鉀與碘反應較迅速'],
+e:'<p>KHCO₃ 是<b>弱鹼</b>緩衝劑：維持 pH ≈ 9、中和生成的 HI，讓反應向右完全進行，反應也比較快。它不會讓溶液變酸。</p><div class="eq">KAsO₂ + I₂ + 2 H₂O → K₃AsO₄ + 2 HI　　KHCO₃ + HI → KI + H₂O + CO₂</div>'}
+];
+const ASH=[
+{y:115,n:2,t:'kf',a:1,s:'費氏水分滴定法使用之電位計，其常用之電極組成為下列何者？',o:['玻璃／甘汞電極','鉑／鉑電極','甘汞／鉑電極','玻璃／銀－氯化銀電極'],
+e:'<p>KF 法用 <b>dead-stop（雙電流）法</b>判斷終點：兩支相同的<b>鉑電極</b>插入溶液，加一個小電壓。終點前溶液中沒有 I₂/I⁻ 可逆電對，幾乎沒有電流；終點時出現微過量 I₂，I₂/I⁻ 讓兩極同時反應，電流突然增加。（Ash 講義 p.27：電位計為雙鉑電極）</p><p>玻璃電極是測 pH 用的，甘汞、Ag/AgCl 是參考電極。</p>'},
+{y:115,n:1,t:'kf',a:1,s:'新鮮配製之費氏試劑（Karl Fischer reagent）200 mL，含 13 g 碘及過量 SO₂，則每 1 mL 約相當於多少水？',o:['1 mg','5 mg','1 g','5 g'],
+e:'<p>I₂ 和 H₂O 以 <b>1 : 1</b> 莫耳比反應。</p><div class="eq">I₂：13 g ÷ 253.8 g/mol = 0.0512 mol<br>H₂O：0.0512 mol × 18.02 g/mol = 0.923 g<br>每 mL：923 mg ÷ 200 mL ≈ 4.6 mg ≈ 5 mg</div><p>這也是常說的「1 mL KF 試劑約相當於 5 mg 水」。</p>'},
+{y:115,n:1,t:'kf',a:3,s:'利用費氏滴定法（Karl Fischer titration）進行無色檢品的滴定，其達滴定終點時呈現何種顏色？',o:['深藍','墨綠','淡黃','琥珀'],
+e:'<p>無色檢品可以目視判斷終點：水反應完後，微過量的 I₂ 和 I⁻ 形成 I₃⁻，溶液由<b>棕黃色變成琥珀色</b>（Brownish yellow → Amber）。（Ash 講義 p.27）</p><p>有色檢品看不出顏色變化，要用 dead-stop 法。深藍是澱粉–碘的顏色，KF 法不加澱粉。</p>'},
+{y:114,n:1,t:'kf',a:1,s:'Karl Fischer reaction 係以 I₂＋SO₂＋H₂O ⇌ 2HI＋SO₃ 為主反應，其中 SO₂ 擔任的角色為何？',o:['氧化劑','還原劑','催化劑','助溶劑'],
+e:'<p>S 的氧化數由 SO₂ 的 <b>+4</b> 變成 SO₃ 的 <b>+6</b>，SO₂ 被氧化，所以是<b>還原劑</b>。I₂（0）被還原成 HI（−1），是氧化劑。</p>'},
+{y:114,n:1,t:'ash',a:2,s:'有關生藥或中藥測定酸不溶性灰分之敘述，下列何者錯誤？',o:['在總灰分測定後，以稀鹽酸溶之，其殘渣熾灼即為酸不溶性灰分','酸不溶性灰分主要成分是氧化矽','濃縮中藥無需做此項測定','使用暗紅熱（dull-red heat）熾灼，溫度為550～700 ℃'],
+e:'<p>(C) 錯：濃縮中藥是由中藥材煎煮濃縮製成，原料藥材可能夾帶泥沙，製程中也可能混入雜質，所以濃縮中藥<b>並非一概免測</b>。食藥署曾對市售濃縮製劑做過酸不溶性灰分的品質調查，實際項目與限量依各製劑的規格辦理。</p><ul><li>(A) 正確：總灰分加稀 HCl 25 mL 煮沸 5 分鐘，過濾後熾灼殘渣。</li><li>(B) 正確：主要是泥沙中的矽（SiO₂）。</li><li>(D) 正確：550～700 ℃ 是一般教材對暗紅熱溫度範圍的描述。各藥典的實際規定不完全相同，例如臺灣中藥典的總灰分是「不超過 550 ℃」，但這題沒有指定版本，所以不把 (D) 視為錯誤選項。</li></ul>'},
+{y:113,n:2,t:'kf',a:0,s:'下列何者不是Karl Fischer水分測定法會使用到的化學品？',o:['ethanol','iodine','pyridine','sulfur dioxide'],
+e:'<p>KF 試劑：<b>I₂、SO₂、吡啶、甲醇</b>。溶劑是<b>甲醇</b>，不是乙醇。甲醇要和 C₅H₅N·SO₃ 結合成穩定的 C₅H₅N·HSO₄CH₃。</p>'},
+{y:113,n:1,t:'wat',a:2,s:'下列何者非中華藥典中收載之水分測定法？',o:['Karl Fischer滴定法','甲苯蒸餾法','核磁共振法','重量分析法'],
+e:'<p>中華藥典收載的水分測定法有三種：<b>重量法</b>（乾燥減重、總水分 − 揮發性乙醚浸出物）、<b>甲苯蒸餾法</b>、<b>費氏法</b>。核磁共振不是藥典的水分測定法。</p>'},
+{y:113,n:1,t:'wat',a:2,s:'下列何者最不適合用於測定顛茄葉所含的水分？',o:['重量法','甲苯蒸餾法','費氏滴定法','乾燥減重法'],
+e:'<p>顛茄葉是<b>生藥</b>，含水量高、成分不均勻，要取較多量才有代表性，適合重量法（乾燥減重）或甲苯蒸餾法（含水 ≥ 2%，取 50–100 g）。</p><p>費氏法適合含水量少（10 µg～數百 mg）、取樣量小的化學品；用在生藥上樣品太少沒有代表性，生藥中的其他成分也可能和試劑反應。</p><p>提示：(A) 和 (D) 是同一類方法，所以答案不可能是它們其中之一。</p>'},
+{y:112,n:2,t:'kf',a:1,s:'以費氏滴定法（Karl Fischer titration）進行水分含量測定時，費氏試劑中何種成分被氧化？',o:['碘','二氧化硫','吡啶','甲醇'],
+e:'<div class="eq">I₂ + SO₂ + H₂O → 2 HI + SO₃</div><p><b>SO₂</b>（S：+4 → +6）被氧化；I₂（0 → −1）被還原。</p>'},
+{y:112,n:2,t:'wat',a:3,s:'下列何種方法較適合用於水分含量不超過0.5%檢品之含水量測定？',o:['乾燥減重法','液相層析法','甲苯蒸餾法','費氏（Karl Fischer）測定法'],
+e:'<p>含水量很低時，乾燥減重的重量差太小，甲苯蒸餾蒸出的水量也太少（適用 ≥ 2%）。<b>費氏法</b>可測到 10 µg 等級的水，最適合微量水分。</p>'},
+{y:112,n:2,t:'oth',a:3,s:'依據中華藥典，以重量分析法進行amobarbital sodium之含量測定時，不需經過下列何步驟？',o:['酸化','抽提','乾燥','熾灼'],
+e:'<p>做法：amobarbital sodium 溶於水，加 HCl <b>酸化</b>，使鈉鹽變成游離的 amobarbital（弱酸、易溶於有機溶劑）→ 以氯仿<b>抽提</b>數次 → 蒸去溶劑 → 105 ℃ <b>乾燥</b>至恆重 → 秤游離 amobarbital 的重量。</p><p>要秤的是有機藥物本身，<b>熾灼</b>會把它燒掉，所以不需要這一步。</p>'},
+{y:112,n:1,t:'kf',a:2,s:'有關費氏滴定法（Karl Fischer titration）之敘述，下列何者錯誤？',o:['用於測定藥品中的水分含量','費氏試劑之力價可用酒石酸鈉二水合物測定','以直接滴定法滴定至終點時，微過量之費氏試劑可使電流迅速降低','如檢品為無色物質，至滴定終點時，溶液呈琥珀色'],
+e:'<p>(C) 錯：直接滴定到終點時，微過量的 I₂ 和 I⁻ 形成可逆電對，讓雙鉑電極間的電流<b>突然增加</b>（5–10 µA → 50–150 µA），不是降低。（Ash 講義 p.27）</p><p>(B) 正確：酒石酸鈉 C₄H₄Na₂O₆·2H₂O，每 mg 含水 0.1566 mg。</p>'},
+{y:112,n:1,t:'kf',a:3,s:'下列何者不是費氏試劑（Karl Fischer reagent）之組成成分？',o:['碘','二氧化硫','吡啶','水'],
+e:'<p>KF 試劑是 I₂、SO₂、吡啶、甲醇，而且必須是<b>無水</b>的。水是要測定的對象；試劑一旦吸到水就會失效，所以要隔絕空氣中的濕氣。</p>'},
+{y:111,n:2,t:'kf',a:2,s:'下列何者為費氏（Karl Fischer）試劑之組成？',o:['iodide、sulfur dioxide、pyridine、methanol','iodide、sulfuric acid、imidazole、methanol','iodine、sulfur dioxide、pyridine、methanol','iodine、sulfuric acid、imidazole、methanol'],
+e:'<p>要注意兩個陷阱：是 <b>iodine（I₂）</b>不是 iodide（I⁻）；是 <b>sulfur dioxide（SO₂）</b>不是 sulfuric acid。傳統 KF 試劑用吡啶當鹼，新式無吡啶試劑才改用 imidazole。</p>'},
+{y:111,n:1,t:'kf',a:3,s:'費氏（Karl Fischer）水分測定法在反應終了時，係因下列何者生成過量而使電位急遽下降？',o:['二氧化硫','甲醇','吡啶','碘'],
+e:'<p>水反應完後，再滴入的 I₂ 沒有東西可反應，溶液中出現<b>過量的 I₂</b>，和 I⁻ 形成可逆電對。兩支鉑電極被「去極化」：以定電流操作時，兩極間電位急遽下降；以定電壓操作時，電流突然增加。兩種說法描述的是同一件事。</p>'},
+{y:110,n:2,t:'tol',a:1,s:'以甲苯蒸餾法測定生藥中水分含量，下列敘述何者錯誤？',o:['低於 100 ℃ 時水與甲苯會共沸蒸出','蒸餾液收集於水分管（moisture tube），由刻度讀取上層水之體積','一般而言，檢品取量以能蒸餾出 2～4 mL 的水為度','甲苯可以用二甲苯（xylene）取代'],
+e:'<p>水的密度（1.0）比甲苯（0.87）大，兩者不互溶，所以水在接受管的<b>下層</b>，不是上層。</p><p>(A) 正確：水和甲苯的共沸點約 84 ℃。(D) 正確：講義 p.21 寫明可用二甲苯取代。</p>'},
+{y:110,n:2,t:'kf',a:0,s:'I₂、SO₂、C₅H₅N、CH₃OH 為 X 測定法的試劑，主要用來測定 Y 的含量，X 與 Y 依序應為下列何者？',o:['Karl Fischer；水','Kjeldahl；氮','Fehling；糖','Volhard；氯'],
+e:'<p>這四種就是 <b>Karl Fischer 試劑</b>，用來測定<b>水分</b>。Kjeldahl 法用濃硫酸消化測氮；Fehling 試劑用 Cu²⁺ 測還原糖；Volhard 法用 SCN⁻ 測鹵離子。</p>'},
+{y:110,n:1,t:'kf',a:2,s:'費氏水分測定儀（Karl Fischer titrator）所使用的測量法屬於下列何者？',o:['argentimetric titration','complexemetric titration','amperometric titration','iodometric titration'],
+e:'<p>Dead-stop 法是測量兩支鉑電極間的<b>電流</b>變化來判斷終點，屬於<b>電流滴定法（amperometric titration）</b>，更精確地說是雙電流滴定（biamperometric）。（Ash 講義 p.27）</p>'},
+{y:110,n:1,t:'ash',a:2,s:'下列何項成分不易出現於總灰分中？',o:['magnesium oxide','calcium sulfate','ammonium nitrate','aluminum phosphate'],
+e:'<p><b>銨鹽和硝酸鹽</b>在熾灼時會分解成氣體揮散，所以不會留在灰分裡。</p><div class="eq">NH₄NO₃ → N₂O↑ + 2 H₂O↑</div><p>MgO、CaSO₄、AlPO₄ 都是耐高溫的無機物，會留在灰分中。這也是講義強調「總灰分不代表全部無機物」的原因。</p>'},
+{y:109,n:2,t:'kf',a:1,s:'下列有關費氏（Karl Fischer）水分測定法之敘述，何者錯誤？',o:['是藥典規範之水分定量法','可測定酸鹼值','只需少量的樣品','常以甲醇做為溶劑'],
+e:'<p>KF 法只測<b>水分</b>，不能測酸鹼值。它可以測 10 µg 到數百 mg 的水，所以樣品量少即可。（Ash 講義 p.26）</p>'},
+{y:109,n:1,t:'kf',a:1,s:'下列何者是卡爾費雪（Karl Fischer）水分測定法的產物？',o:['C₅H₅N·SO₃','C₅H₅N·HSO₄CH₃','C₅H₅N·H₂SO₄','H₂SO₄'],
+e:'<div class="eq">I₂ + SO₂ + H₂O + 3 C₅H₅N → C₅H₅N·SO₃ + 2 C₅H₅N·HI</div><div class="eq">C₅H₅N·SO₃ + CH₃OH → C₅H₅N·HSO₄CH₃</div><p>C₅H₅N·SO₃ 是不穩定的<b>中間產物</b>，加入甲醇後變成穩定的 C₅H₅N·HSO₄CH₃。C₅H₅N·H₂SO₄ 是它和水反應的副產物，正是要避免的。</p>'},
+{y:108,n:2,t:'tol',a:0,s:'甲苯蒸餾水分測定法適用於含水量多少的藥材？',o:['2%','0.5%','0.2%','1%'],
+e:'<p>適用於含水量 <b>2% 以上</b>的生藥（Ash 講義 p.20）。水分太少時，蒸出的水量太少，讀數誤差佔的比例太大。</p>'},
+{y:108,n:1,t:'kf',a:0,s:'有關卡爾費雪（Karl Fischer）水分測定法中，其試劑不包含下列何者？',o:['碘化鉀','二氧化硫','吡啶','甲醇'],
+e:'<p>KF 試劑由 <b>I₂、SO₂、吡啶、甲醇</b>組成：A 液是 I₂ + 吡啶 + 甲醇，B 液是 SO₂ + 吡啶，使用時等量混合。不含碘化鉀。</p>'},
+{y:107,n:2,t:'tol',a:0,s:'以甲苯蒸餾法進行生藥水分測定時需要的藥材量為多少 g？',o:['50～100','20～50','1～5','15～25'],
+e:'<p>講義 p.20：為了避免誤差，檢品用量需較多（<b>50～100 g</b>），目標是蒸出 2～4 mL 的水。也因此價格高的藥材不適合用這個方法。</p>'},
+{y:107,n:1,t:'kf',a:0,s:'為確保卡爾費雪（Karl Fischer）水分測定法的可靠性，最佳的酸鹼度範圍為下列何者？',o:['4～7','7～10','2～4','8～12'],
+e:'<p>KF 反應在 <b>pH 4～7</b> 之間速率快且穩定（講義未列，這是一般教科書的數據）。</p><ul><li>太酸（pH &lt; 3）：反應變慢，終點拖延。</li><li>太鹼（pH &gt; 8）：I₂ 發生副反應（變成 IO⁻ 等）而被消耗，水分結果偏高，終點不穩定。</li></ul><p>加吡啶就是要中和生成的 HI 和 SO₃，讓 pH 維持在這個範圍。</p>'},
+{y:106,n:2,t:'kf',a:2,s:'卡爾費雪（Karl Fischer）水分測定法在滴定終點時電流如何變化（微安培，µA；毫安培，mA）？',o:['由50～150微安培降至5～10微安培','由5～10毫安培增加至50～150毫安培','由5～10微安培增加至50～150微安培','由50～150毫安培降至5～10毫安培'],
+e:'<p>講義 p.27：「滴定終點電流 <b>5～10 微安培增至 50～150 微安培</b>（電位計為雙鉑電極）」。</p><p>終點出現過量 I₂ 後電流<b>增加</b>，單位是<b>微安培</b>。用刪去法：先刪掉「降」的 A、D，再刪掉單位是毫安培的 B。</p>'},
+{y:106,n:1,t:'kf',a:1,s:'卡爾費雪（Karl Fischer）測定法加入甲醇最主要的目的為何？',o:['將碘還原','與吡啶・三氧化硫結合','與碘化氫結合','氧化二氧化硫'],
+e:'<div class="eq">C₅H₅N·SO₃ + CH₃OH → C₅H₅N·HSO₄CH₃</div><p>C₅H₅N·SO₃ 不穩定，會再和水反應而多消耗水，造成誤差。加入甲醇讓它變成穩定的甲基硫酸吡啶鹽。（Ash 講義 p.26）</p>'},
+{y:105,n:2,t:'kf',a:0,s:'下列何者非生物鹼的檢測試劑？',o:['Karl Fischer reagent','Mayer\'s reagent','Valser\'s reagent','Wagner\'s reagent'],
+e:'<p>KF 試劑是用來測<b>水分</b>的。Mayer\'s、Valser\'s（碘化汞鉀）和 Wagner\'s（碘–碘化鉀）都是生物鹼沉澱試劑。</p>'},
+{y:105,n:2,t:'kf',a:2,s:'卡爾費雪（Karl Fischer）水分測定法適用的藥品含水量介於下列範圍？',o:['10 ng到數百µg','10 pg到數百ng','10 µg到數百mg','10 mg到數百g'],
+e:'<p>講義 p.26：KF 法適用於含水量 <b>10 µg～數百 mg</b> 的檢品。所以樣品量少即可，適合測少量水分；含水多、樣品量大的生藥才用甲苯蒸餾法。</p>'},
+{y:104,n:2,t:'kf',a:0,s:'下列有關費氏滴定法（Karl Fischer titration）之敘述何者錯誤？',o:['用於水分測定，但不含結晶水部分','不適用於含硼酸或硼酸鹽之樣品','費氏試劑是以碘、吡啶、甲醇、二氧化硫配製而成','其滴定終點可用 dead-stop method 偵測'],
+e:'<p>KF 法測的是<b>總水分</b>，包括結晶水。標定用的酒石酸鈉（C₄H₄Na₂O₆·2H₂O）就是靠它的結晶水：每 1 mg 含水 0.1566 mg。</p><p>(B) 正確：硼酸會和甲醇酯化而產生水，干擾結果。</p><div class="eq">B(OH)₃ + 3 CH₃OH → B(OCH₃)₃ + 3 H₂O</div>'},
+{y:104,n:1,t:'oth',a:2,s:'下列何者使用 800±25 ℃ 熾灼檢品？',o:['總灰分（total ash）測定法','酸不溶性灰分（acid-insoluble ash）測定法','熾灼殘渣檢查法（residue on ignition）','熾灼減重檢查法（loss on ignition）'],
+e:'<p>中華藥典的<b>熾灼殘渣檢查法</b>：檢品先加硫酸潤濕、低溫炭化，再於 <b>800 ± 25 ℃</b> 熾灼至恆重（硫酸鹽灰分）。</p><p>總灰分和酸不溶性灰分用暗紅熱（不超過 550～700 ℃），避免 CaCO₃ 分解。熾灼減重的溫度依各品項規定。</p>'},
+{y:102,n:2,t:'wat',a:2,s:'下列四種方法中，那兩種彼此相當（等於）？①露點法（dew point method）②共沸法（azeotropic method）③甲苯蒸餾法④重量法',o:['①②','①③','②③','②④'],
+e:'<p>甲苯蒸餾法就是利用水和甲苯形成<b>共沸物</b>（約 84 ℃）一起蒸出，所以又叫<b>共沸法（azeotropic method）</b>。講義 p.20 的標題就是「Azeotropic method（Toluene distillation）」。</p>'},
+{y:102,n:1,t:'ash',a:2,s:'藥典以 550 ℃ 熾灼生藥得總灰分，下列何者是不能使用較高溫度的主要原因？',o:['防止結晶水揮散','避免高溫危險','避免碳酸鈣因高溫變成氧化鈣','以防發生氧化反應'],
+e:'<p>生藥中的草酸鈣在 500～550 ℃ 變成碳酸鈣；溫度若到顯紅熱（800～1000 ℃），CaCO₃ 會分解成 <b>CaO</b> 並放出 CO₂，灰分重量變輕。（Ash 講義 p.6）</p><div class="eq">CaC₂O₄ → CaCO₃（500–550 ℃）→ CaO + CO₂（約 825 ℃）</div>'},
+{y:100,n:2,t:'wat',a:0,s:'中華藥典規定用於測定少量藥物中所含水分的方法為何？',o:['費氏法','氣相層析法','液相層析法','甲苯蒸餾法'],
+e:'<p><b>費氏法</b>只需少量樣品，可測 10 µg～數百 mg 的水。甲苯蒸餾法反而需要 50–100 g 的大量檢品。</p>'},
+{y:100,n:2,t:'tol',a:1,s:'中華藥典採用的甲苯蒸餾法（toluene distillation method）測定水分，其測量水量的方法為何？',o:['以量筒量體積','以接受管量體積','以調劑天秤稱取重量','以分析天秤稱取重量'],
+e:'<p>蒸出的水沉在 Dean–Stark 裝置<b>接受管（水分管）</b>的下層，直接讀管上刻度得到體積（mL），不需要另外移到量筒或秤重。</p>'},
+{y:100,n:2,t:'oth',a:1,s:'下列有關粗纖維之敘述，何者錯誤？',o:['纖維素為其主要組成','測定法之最後步驟為灰化，殘留物即為粗纖維','可用於香料類藥品之鑑定','為經連續熱酸鹼處理之未溶解殘渣'],
+e:'<p>粗纖維測定（Iodimetry 講義 p.46–49）：</p><ol><li>乙醚脫脂</li><li>稀 H₂SO₄、1.2% NaOH 各煮沸 30 分鐘，過濾，殘渣 110 ℃ 乾燥秤重</li><li>殘渣<b>灰化</b>後再秤重</li></ol><div class="eq">粗纖維 = 乾燥殘渣重 − 灰分重</div><p>灰化後剩下的是<b>無機物</b>，不是粗纖維；粗纖維是灰化時燒掉的部分。所以 (B) 錯。</p>'},
+{y:100,n:1,t:'ash',a:1,s:'下列何種物質不需要測定其酸不溶性灰分？',o:['Belladonna','Benzoic acid','Benzoin','Digitalis'],
+e:'<p>酸不溶性灰分用來檢查<b>生藥</b>是否混入泥沙。Belladonna（顛茄）、Benzoin（安息香）、Digitalis（毛地黃）都是生藥。</p><p><b>Benzoic acid</b> 是純化的化學品，只需要做熾灼殘渣。</p>'},
+{y:100,n:1,t:'kf',a:1,s:'下列何種分析法係以 I₂＋SO₂＋H₂O ⇌ 2HI＋SO₃ 為主反應？',o:['藥物的碘氧化滴定法（iodimetry）','費氏法（Karl Fischer method）','亞硫酸滴定法','藥物的碘還原滴定法（iodometry）'],
+e:'<p>有 <b>H₂O</b> 參與、和 SO₂ 一起被 I₂ 氧化，就是 <b>Karl Fischer 水分測定法</b>。反應可逆，所以要加吡啶中和酸，讓反應向右進行。</p>'},
+{t:'ash',a:2,s:'酸不溶性灰分的定義，下列敘述何者正確？',o:['樣品以暗紅熱熾灼後所剩殘渣之量','樣品熾灼至白熱後所剩殘渣之量','總灰分中不溶於稀鹽酸的部分','總灰分中不溶於硫酸的部分'],
+e:'<ul><li>(A) 是<b>總灰分</b>的定義：以暗紅熱（550–700 ℃）熾灼至碳完全揮散後的殘渣。</li><li>(C) <b>酸不溶性灰分</b>是總灰分中不溶於稀鹽酸的部分，主要是泥沙中的矽。</li></ul><p>（Ash 講義 p.5）</p>'},
+{t:'ash',a:3,s:'下列何者會產生酸不溶性灰分（acid-insoluble ash）？',o:['碳酸鹽','磷酸鈣','硝酸鹽','矽酸鹽'],
+e:'<p>稀鹽酸可以溶解碳酸鹽、磷酸鹽、鹼金屬氯化物。剩下不溶的主要是來自泥土的<b>矽</b>，所以矽酸鹽會形成酸不溶性灰分。硝酸鹽在熾灼時就會分解揮發。（Ash 講義 p.11）</p>'},
+{t:'ash',a:0,s:'中華藥典要求以「不超過 550 ℃」測定總灰分（total ash）的理由是：',o:['溫度過高會使草酸鈣熾灼成氧化鈣','溫度太高會有危險','溫度過高會發生氧化','溫度過高設備費較高'],
+e:'<p>在暗紅熱以下熾灼時，藥材中的草酸鈣會轉變成碳酸鈣。溫度太高時，碳酸鈣會再分解成<b>氧化鈣</b>並放出 CO₂，重量變輕，結果就不一樣。（Ash 講義 p.6、p.8）</p><div class="eq">CaC₂O₄ → CaCO₃（500–550 ℃）→ CaO（約 825 ℃）</div>'},
+{t:'tol',a:0,s:'甲苯蒸餾法測定生藥中水分，下列敘述何者錯誤？',o:['所用甲苯（Toluene）需先脫水，否則會影響測定結果','檢品取量約含有 2～4 mL 的水','甲苯與檢品中的水，加熱時發生共沸蒸出','蒸餾出的水分與甲苯分層，直接於接受管讀取容積'],
+e:'<p>甲苯<b>不需要先脫水</b>。藥典的做法反而是先讓甲苯和少量水一起蒸餾，使甲苯被水飽和，再放入檢品。乾燥的甲苯會溶掉一點餾出的水，讓結果偏低。</p>'},
+{t:'tol',a:0,s:'甲苯蒸餾法（Toluene distillation）係指生藥中水分含量大於或等於多少 % 時，所使用之水分測定法？',o:['2','5','7','10'],
+e:'<p>適用於含水量 <b>2% 以上</b>的生藥。水分太少時，蒸出的水量太少，讀數誤差（例如 ±0.05 mL）所佔的比例太大。（Ash 講義 p.20）</p>'},
+{t:'tol',a:2,s:'關於甲苯蒸餾法所用的蒸餾儀器，下列敘述何者正確？',o:['是一件整體成形之玻璃儀器','不用時可拆成二件玻璃儀器','不用時可拆成三件玻璃儀器','不用時可拆成四件玻璃儀器'],
+e:'<p>Dean–Stark 裝置由<b>三件</b>組成，以磨砂接頭相連：圓底燒瓶、接受管（水分管）、回流冷凝管。</p>'},
+{t:'tol',a:3,s:'下列有關甲苯蒸餾法的敘述，何者錯誤？',o:['甲苯蒸餾法適用於含水量 2% 或更多的生藥','甲苯蒸餾法的缺點是檢品需要量大','甲苯蒸餾法需要蒸餾出足夠體積的水以減少誤差','甲苯蒸餾法會測到生藥中的精油，含精油的生藥不宜使用本法'],
+e:'<p>精油、胺類等揮發性有機物會<b>溶在甲苯層</b>，不會被算成水（Ash 講義 p.24）。所以含精油的生藥正適合用甲苯蒸餾法，這是它比重量法好的地方。</p>'},
+{t:'tol',a:0,s:'下列有關甲苯蒸餾法的敘述，何者正確？',o:['本法不會測到生藥中的精油','本法的檢品需要量小於 10 g 的生藥','本法蒸餾出的水體積以量筒測量','本法適用於含水量 0.5–1% 的生藥'],
+e:'<ul><li>(A) 正確：精油溶在甲苯層。</li><li>(B) 錯：檢品要 50–100 g。</li><li>(C) 錯：直接在接受管讀刻度。</li><li>(D) 錯：適用於含水量 ≥ 2%。</li></ul>'}
+];
+const SH={
+naq:`<summary>考前速記：非水酸滴定 vs 非水鹼滴定</summary><div class="scroll"><table><thead><tr><th></th><th>非水酸滴定</th><th>非水鹼滴定</th></tr></thead><tbody>
+<tr><th>測定對象</th><td>弱鹼：胺類、生物鹼、有機酸鈉鹽、鹼性藥物的鹽類</td><td>弱酸：巴比妥類、磺胺類、phenytoin、酚、烯醇、醯亞胺</td></tr>
+<tr><th>滴定液</th><td>HClO₄（用 70–72% 配製）溶於冰醋酸，加乙酐吸水</td><td>CH₃ONa；也可用 CH₃OLi、胺基乙醇鈉</td></tr>
+<tr><th>一級標準品</th><td>KHP（在冰醋酸中當作鹼）</td><td>苯甲酸</td></tr>
+<tr><th>溶劑</th><td>冰醋酸（酸性溶劑），可加苯、dioxane 等非質子性溶劑</td><td>強鹼性：正丁胺、乙二胺、嗎福林<br>弱鹼性：DMF、吡啶</td></tr>
+<tr><th>指示劑</th><td>結晶紫：紫 → 翡翠綠<br>孔雀石綠、喹哪啶紅</td><td>偶氮紫：紫 → 藍（正丁胺）<br>瑞香草藍（DMF）、瑞香酚酞</td></tr>
+<tr><th>注意事項</th><td>鹽酸鹽、氫溴酸鹽要加醋酸汞；做空白試驗；水是弱鹼，會搶質子</td><td>避免 H₂O 和 CO₂；DMF 會和甲醇鈉反應，要做空白試驗</td></tr>
+</tbody></table></div><p class="sheet-note">冰醋酸中的酸性：HClO₄ ＞ HI ＞ HBr ＞ H₂SO₄ ＞ HCl ＞ HNO₃。水對強酸有水平效應，冰醋酸則有區別效應。</p>`,
+iod:`<summary>考前速記：碘量法 vs 碘定法</summary><div class="scroll"><table><thead><tr><th></th><th>碘量法（Iodimetry，直接法）</th><th>碘定法（Iodometry，間接法）</th></tr></thead><tbody>
+<tr><th>測定對象</th><td>還原劑：酒石酸銻鉀、抗壞血酸、亞砷酸鹽；甲硫胺酸（反滴定）</td><td>氧化劑：CuSO₄、NaClO（有效氯）、鐵鹽、SeS₂、甲狀腺、甲氧基</td></tr>
+<tr><th>做法</th><td>以 I₂ 標準液直接滴定</td><td>加過量 KI，氧化劑釋出等當量 I₂，再以 Na₂S₂O₃ 滴定</td></tr>
+<tr><th>標準液</th><td>0.1 N I₂：KI 36 g + I₂ 約 14 g，加 HCl 配成 1000 mL<br>以 As₂O₃ 標定，每 mL ≡ 4.946 mg</td><td>0.1 N Na₂S₂O₃：26 g + Na₂CO₃ 200 mg，用煮沸放冷的水<br>以 K₂Cr₂O₇ 標定，每 mL ≡ 4.903 mg</td></tr>
+<tr><th>澱粉</th><td>可一開始加入，終點出現持久藍色</td><td>接近終點（淡黃、琥珀色）才加，終點藍色消失</td></tr>
+<tr><th>酸鹼條件</th><td>不可強鹼（I₂ 會變成 IO⁻、IO₃⁻）<br>用 NaHCO₃、KHCO₃ 緩衝並中和 HI</td><td>弱酸性（醋酸）<br>K₂Cr₂O₇ 標定時加 NaHCO₃，產生 CO₂ 趕走空氣</td></tr>
+</tbody></table></div><p class="sheet-note">澱粉：溫度升高、強電解質、有機溶媒、強酸都會降低靈敏度；需每日新鮮配製。碘酸鉀法（Andrews）：高濃度 HCl，生成 ICl，以氯仿層紫色消失判斷終點，不用澱粉。</p><p class="sheet-note">本課程講義的用法：碘量分析法 = Iodimetry，碘定分析法 = Iodometry。效價 W = N × V × Ea，Ea = 分子量 ÷ 價數。</p>`,
+ash:`<summary>考前速記：灰分與水分測定</summary><div class="scroll"><table><thead><tr><th>方法</th><th>條件</th><th>重點</th></tr></thead><tbody>
+<tr><th>總灰分</th><td>暗紅熱 550–700 ℃ 熾灼至恆重</td><td>溫度過高，CaCO₃ 會變成 CaO；銨鹽、鹼金屬鹵化物、硝酸鹽會揮發，總灰分不代表全部無機物</td></tr>
+<tr><th>酸不溶性灰分</th><td>總灰分加稀 HCl 25 mL 煮沸 5 分鐘，過濾後熾灼</td><td>主要是矽（泥沙），用來檢查外來污染；化學品不做</td></tr>
+<tr><th>熾灼殘渣</th><td>化學品，取 1–2 g；加硫酸潤濕炭化，800 ± 25 ℃ 熾灼</td><td>殘渣 ≤ 0.5 mg 可忽視；中華藥典 ≥ 0.5 mg 為可稱量之殘渣</td></tr>
+<tr><th>重量法 1</th><td>105 ℃ 乾燥 5 小時，之後每小時秤一次，至減重差 ≤ 0.25%</td><td>檢品不可含 105 ℃ 會揮發的成分</td></tr>
+<tr><th>重量法 2</th><td>總水分 − 揮發性乙醚浸出物</td><td>用於含精油等揮發成分的生藥</td></tr>
+<tr><th>甲苯蒸餾法</th><td>含水 ≥ 2%；取 50–100 g；蒸出 2–4 mL 水</td><td>共沸點約 84 ℃；水在接受管下層；精油溶於甲苯，不會算成水</td></tr>
+<tr><th>費氏（KF）法</th><td>I₂、SO₂、吡啶、甲醇；1 mL 約與 5 mg 水反應</td><td>測總水分（含結晶水）；酒石酸鈉標定 F = 0.1566 × W ÷ V；終點用 dead-stop；硼酸會干擾</td></tr>
+<tr><th>KF 終點</th><td>無色檢品：棕黃 → 琥珀色<br>有色檢品：dead-stop（雙鉑電極，電流滴定）</td><td>電流 5～10 µA 增至 50～150 µA；適用水量 10 µg～數百 mg；最適 pH 4～7；SO₂ 為還原劑（被氧化）</td></tr>
+</tbody></table></div>`,
+fat:`<summary>考前速記：油脂常數</summary><div class="scroll"><table><thead><tr><th>常數</th><th>定義</th><th>重點</th></tr></thead><tbody>
+<tr><th>酸價 A.V.</th><td>中和 1 g 檢品中<b>游離</b>脂肪酸所需 KOH mg</td><td>A.V. = V × 5.61 ÷ W（0.1 N）；醇或醇–醚溶劑、酚酞；酸價高 ≠ 酸敗</td></tr>
+<tr><th>皂化價 S.V.</th><td>中和游離酸並皂化 1 g 檢品中的酯所需 KOH mg</td><td>鏈越短、分子量越小 → S.V. 越高（椰子油高、橄欖油低）</td></tr>
+<tr><th>酯價 E.V.</th><td>皂化 1 g 檢品中的酯所需 KOH mg</td><td>E.V. = S.V. − A.V.；無游離酸時 E.V. = S.V.</td></tr>
+<tr><th>不皂化物</th><td>皂化後仍可用非極性溶劑萃取的成分</td><td>固醇、碳氫化合物；飽和食鹽水破乳化；皂化不完全會偏高</td></tr>
+<tr><th>碘價 I.V.</th><td>100 g 油脂吸收的碘 g</td><td>乾性 &gt; 120、半乾性 100–120、不乾性 &lt; 100、動物脂 &lt; 90<br>Hanus：IBr；Wijs：ICl；Hubl：I₂ + HgCl₂（耗時數小時）；皆置暗處（暗處加成、照光取代）</td></tr>
+<tr><th>羟值 H.V.</th><td>1 g 檢品羟基含量相當的 KOH mg</td><td>乙醯氯（或乙酐 + 吡啶）乙醯化；H.V. = (空白 − 檢品) × 56.11 ÷ W；分子量大或摻雜無 –OH 物 → 偏低</td></tr>
+<tr><th>乙醯值</th><td>皂化 1 g 乙醯化脂肪酸釋出的醋酸所需 KOH mg</td><td>用於含羟基脂肪酸；乙酐回流 2 小時；立體障礙、氧化會使值偏低</td></tr>
+</tbody></table></div><p class="sheet-note">沉澱滴定：Volhard（過量 Ag⁺，SCN⁻ 反滴定，Fe³⁺ 紅色；加硝基苯包覆 AgCl，否則低估）、Mohr（CrO₄²⁻，中性 pH 6.5–10，酸性終點延後）、Fajans（吸附指示劑，當量點後表面帶正電；怕高離子強度）。</p>`,
+vol:`<summary>考前速記：揮發油定量</summary><div class="scroll"><table><thead><tr><th>項目</th><th>重點</th></tr></thead><tbody><tr><th>含量測定</th><td>蒸餾裝置；檢品須能蒸出至少 2 mL。重油（d &gt; 1）集油器先裝水</td></tr><tr><th>醛</th><td>含量高：Cassia flask 亞硫酸氫鈉法（桂皮油）；含量很少：羥胺法（檸檬油）</td></tr><tr><th>酮</th><td>中性 Na₂SO₃／NaHSO₃（酚酞）或羥胺法（香菜油、綠薄荷油）</td></tr><tr><th>酚</th><td>Cassia flask 加 KOH 試液，油層減少量即酚量（丁香油）</td></tr><tr><th>醇</th><td>乙醯化反應瓶：乙酐 + 無水醋酸鈉，再測皂化值</td></tr><tr><th>乙醇蒸餾</th><td>有揮發性酸時先加 NaOH</td></tr></tbody></table></div>`,
+alk:`<summary>考前速記：生物鹼與胺類定量</summary><div class="scroll"><table><thead><tr><th>項目</th><th>重點</th></tr></thead><tbody><tr><th>沉澱試劑</th><td>Mayer：HgCl₂ + KI；Valser：HgI₂ + KI；Wagner：I₂ + KI；單獨 KI 不行</td></tr><tr><th>萃取</th><td>氨使生物鹼游離 → 有機溶劑萃取 → 稀 H₂SO₄ 抽回；以 mercuric iodide TS 檢查是否萃取完全</td></tr><tr><th>分配</th><td>K = C有機／C水；分次少量萃取效率較高</td></tr><tr><th>指示劑</th><td>生物鹼滴定用甲基紅</td></tr><tr><th>凱氏法</th><td>消化 → 鹼化蒸出 NH₃ → 硼酸捕集 → 標準酸滴定；測有機氮、粗蛋白</td></tr></tbody></table></div>`
+};
+const CH={
+naq:{name:'非水滴定',Q:NAQ,T:{tit:'滴定液與標定',sol:'溶劑',ind:'指示劑',app:'方法選擇與適用藥品',pri:'原理'},cap:['結晶紫：紫色','終點：翡翠綠'],grad:'linear-gradient(90deg,#8b5cf6,#2dd4a0)'},
+iod:{name:'碘量法與碘定法',Q:IOD,T:{dir:'碘量法（直接）',idm:'碘定法（間接）',std:'標準液與標定',cal:'效價計算',ind:'澱粉指示劑',ext:'延伸：碘酸鉀法與含碘試劑'},cap:['碘液：琥珀色','澱粉終點：深藍'],grad:'linear-gradient(90deg,#e09a2c,#3b4fd0)'},
+ash:{name:'灰分與水分',Q:ASH,T:{ash:'灰分',tol:'甲苯蒸餾法',kf:'費氏（KF）水分測定',wat:'水分測定法的選擇',oth:'其他重量法（熾灼殘渣、粗纖維）'},cap:['熾灼前：碳化黑','灰化完全：灰白'],grad:'linear-gradient(90deg,#4a4452,#e4dfd6)'},
+fat:{name:'油脂常數',Q:(typeof FAT!=='undefined'?FAT:[]),T:{av:'酸價與酸度',ev:'皂化價與酯價',un:'不皂化物',iv:'碘價',oh:'羟值與乙醯值',ppt:'沉澱滴定（Volhard、Mohr、Fajans）'},cap:['酚酞：無色','終點：粉紅'],grad:'linear-gradient(90deg,#f2c14e,#e0457b)'},
+vol:{name:'揮發油定量',Q:(typeof VOL!=='undefined'?VOL:[]),T:{app:'裝置與含量測定',ald:'醛與酮',phe:'酚',alc:'醇與乙醇',phys:'物理性質'},cap:['油層：未反應','讀取剩餘體積'],grad:'linear-gradient(90deg,#d9a441,#7fb069)'},
+alk:{name:'生物鹼與胺類',Q:(typeof ALK!=='undefined'?ALK:[]),T:{ext:'萃取與蒸發',tit:'滴定與試劑',n:'含氮量（凱氏法）'},cap:['甲基紅：鹼性黃','酸性紅'],grad:'linear-gradient(90deg,#f2c14e,#d64550)'}
+};
+/* 章節歸位：只改「顯示在哪一章」，作答紀錄仍用原章節＋原順序（_k、_i）。索引從 0 起算；null＝隱藏重複題 */
+const MOVE={iod:{3:['alk','tit'],5:null,6:['alk','tit']},ash:{27:['alk','tit']},vol:{}};
+for(let i=27;i<=36;i++)MOVE.vol[i]=['sol','phys'];   // AI 出的溶解度題
+CH.sol={name:'溶解度',Q:[],T:{phys:'溶解度表'},cap:['難溶','易溶'],grad:'linear-gradient(90deg,#94a3b8,#38bdf8)'};
+SH.sol=`<summary>考前速記：溶解度用語</summary><div class="scroll"><table><thead><tr><th>用語</th><th>溶 1 份溶質需溶劑（份）</th><th>mg/mL</th></tr></thead><tbody><tr><th>Very soluble</th><td>&lt; 1</td><td>≥ 1000</td></tr><tr><th>Freely soluble</th><td>1–10</td><td>100–1000</td></tr><tr><th>Soluble</th><td>10–30</td><td>33–100</td></tr><tr><th>Sparingly soluble</th><td>30–100</td><td>10–33</td></tr><tr><th>Slightly soluble</th><td>100–1000</td><td>1–10</td></tr><tr><th>Very slightly soluble</th><td>1000–10000</td><td>0.1–1</td></tr><tr><th>Practically insoluble</th><td>≥ 10000</td><td>&lt; 0.1</td></tr></tbody></table></div><p class="sheet-note">定義溫度 25 ℃。本類別題目由 AI 依講義出題。</p>`;
+const moved=[];
+for(const k in CH)CH[k].Q=CH[k].Q.filter((q,i)=>{q._k=k;q._i=i;const m=MOVE[k];if(!m||!(i in m))return true;if(m[i]){q.t=m[i][1];if(m[i][0]==='sol')q.gen=1;moved.push([m[i][0],q]);}return false;});
+moved.forEach(([k,q])=>CH[k].Q.push(q));
+const got=q=>store[q._k][q._i];
+const K='ABCD';
+let store={};
+try{store=JSON.parse(localStorage.getItem('naq-quiz')||'{}')||{}}catch(e){store={}}
+if(!('naq' in store)&&!('iod' in store)&&!('ash' in store))store={naq:store};
+for(const k in CH)store[k]=store[k]||{};
+const save=()=>{try{localStorage.setItem('naq-quiz',JSON.stringify(store))}catch(e){};window.onQuizSave&&onQuizSave();};
+let cur='naq',filter='all',tag='all',src='all',order=[],shuffled=false;
+const SRC={exam:'國考',hand:'講義練習題',teach:'老師練習題',ai:'AI 出題'};
+const srcOf=q=>q.gen?'ai':(q.y||q.src==='e')?'exam':(q.src==='t'?'teach':'hand');
+const $=id=>document.getElementById(id);
+$('chap').innerHTML=Object.entries(CH).map(([k,c])=>`<button role="tab" data-ch="${k}" aria-selected="false">${c.name}（${c.Q.length}）</button>`).join('');
+$('chap').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b){if(location.hash==='#'+b.dataset.ch)setChapter(b.dataset.ch);else location.hash=b.dataset.ch;}});
+function setChapter(k){
+  if(!CH[k])k='naq';cur=k;const c=CH[k];filter='all';tag='all';src='all';shuffled=false;order=c.Q.map((_,i)=>i);
+  document.querySelectorAll('#chap button').forEach(b=>b.setAttribute('aria-selected',b.dataset.ch===k));
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));
+  $('orderBtn').textContent='隨機排序';
+  $('tagSel').innerHTML='<option value="all">全部主題</option>'+Object.entries(c.T).map(([t,v])=>`<option value="${t}">${v}（${c.Q.filter(q=>q.t===t).length}）</option>`).join('');
+  $('srcSel').innerHTML='<option value="all">全部來源</option>'+Object.entries(SRC).map(([s,v])=>`<option value="${s}">${v}（${c.Q.filter(q=>srcOf(q)===s).length}）</option>`).join('');
+  const ys=c.Q.filter(q=>q.y).map(q=>q.y),hc=c.Q.filter(q=>srcOf(q)==='hand').length,tc=c.Q.filter(q=>srcOf(q)==='teach').length;
+  $('sub').textContent=`藥師國考第一階段 · 藥學（二）藥物分析 · 本章 ${c.Q.length} 題`+(c.Q.some(q=>srcOf(q)==='exam')?` · 國考 ${c.Q.filter(q=>srcOf(q)==='exam').length} 題`+(ys.length?`（已標年份：民國 ${Math.min(...ys)}–${Math.max(...ys)} 年）`:''):'')+(hc?` · 講義練習題 ${hc} 題`:'')+(tc?` · 老師練習題 ${tc} 題`:'')+(c.Q.some(q=>q.gen)?` · AI 出題 ${c.Q.filter(q=>q.gen).length} 題`:'');
+  $('capL').textContent=c.cap[0];$('capR').textContent=c.cap[1];$('fill').style.background=c.grad;
+  $('sheet').innerHTML=SH[k];$('sheet').open=false;
+  render();
+}
+
+function stats(){
+  const Q=CH[cur].Q;
+  const done=Q.filter(q=>got(q)!==undefined).length,right=Q.filter(q=>got(q)===q.a).length;
+  $('sDone').textContent=`${done}/${Q.length}`;$('sRight').textContent=right;
+  $('sRate').textContent=done?Math.round(right/done*100)+'%':'–';
+  $('fill').style.width=(done/Q.length*100)+'%';
+}
+function card(i){
+  const Q=CH[cur].Q,T=CH[cur].T;
+  const q=Q[i],c=got(q),has=c!==undefined,ok=has&&c===q.a;
+  const opts=q.o.map((t,j)=>{let cls='';if(has){if(j===q.a)cls=' right';else if(j===c)cls=' wrong';}
+    return `<button class="opt${cls}" data-q="${i}" data-o="${j}" ${has?'disabled':''}><span class="k">${K[j]}</span><span>${t}</span></button>`}).join('');
+  return `<article class="card${has?(ok?' is-ok':' is-bad'):''}" id="q${i}">
+    <div class="meta"><span class="pill no">#${i+1}</span><span class="pill${srcOf(q)==='teach'?' teach':''}">${q.y?`${q.y} 年第 ${q.n} 次`:q.src==='e'?'國考（年份未標）':SRC[srcOf(q)]}</span>${q.ai&&!q.gen?'<span class="pill">AI 推定</span>':''}<span class="pill tag">${T[q.t]}</span>${has?`<span class="state ${ok?'ok':'bad'}">${ok?'答對':'答錯'}</span>`:''}</div>
+    <div class="stem">${q.s}</div>${q.img?`<img class="figimg" src="${q.img}" alt="題目附圖：實驗裝置">`:''}${q.fig?`<div class="fig">${q.fig}</div>`:''}${q.note?`<div class="note">${q.note}</div>`:''}
+    <div class="opts">${opts}</div>
+    ${has?`<div class="exp"><h3>正解（${K[q.a]}）${ok?'':`　你選了（${K[c]}）`}</h3>${q.e}<div class="exp-foot"><button class="btn" data-redo="${i}">再做一次</button></div></div>`:''}
+  </article>`;
+}
+function render(){
+  const Q=CH[cur].Q;
+  const ids=order.filter(i=>(tag==='all'||Q[i].t===tag)&&(src==='all'||srcOf(Q[i])===src)&&(filter==='all'||(filter==='todo'?got(Q[i])===undefined:(got(Q[i])!==undefined&&got(Q[i])!==Q[i].a))));
+  $('count').textContent=`顯示 ${ids.length} 題`;
+  $('list').innerHTML=ids.length?ids.map(card).join(''):`<div class="empty">${filter==='wrong'?'目前沒有答錯的題目。':'這個篩選條件下沒有題目。'}</div>`;
+  stats();
+}
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');
+  if(b&&!b.disabled){const i=+b.dataset.q;const q=CH[cur].Q[i];store[q._k][q._i]=+b.dataset.o;save();const el=$('q'+i);el.outerHTML=card(i);stats();return;}
+  const r=e.target.closest('[data-redo]');
+  if(r){const i=+r.dataset.redo;const q=CH[cur].Q[i];delete store[q._k][q._i];save();$('q'+i).outerHTML=card(i);stats();}
+});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
+$('tagSel').onchange=e=>{tag=e.target.value;render();};
+$('srcSel').onchange=e=>{src=e.target.value;render();};
+$('orderBtn').onclick=()=>{shuffled=!shuffled;order=CH[cur].Q.map((_,i)=>i);if(shuffled){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}}$('orderBtn').textContent=shuffled?'依年份排序':'隨機排序';render();};
+$('resetBtn').onclick=()=>{$('resetBtn').hidden=true;$('resetAsk').hidden=false;};
+$('resetNo').onclick=()=>{$('resetBtn').hidden=false;$('resetAsk').hidden=true;};
+$('resetYes').onclick=()=>{CH[cur].Q.forEach(q=>delete store[q._k][q._i]);save();$('resetBtn').hidden=false;$('resetAsk').hidden=true;render();};
+addEventListener('hashchange',()=>setChapter(location.hash.slice(1)));
+setChapter(location.hash.slice(1));
+// 給 account.js 用
+window.quiz={get:()=>store,set(d){for(const k in CH)store[k]=Object.assign({},d&&d[k]);try{localStorage.setItem('naq-quiz',JSON.stringify(store))}catch(e){}render();}};
+}
+</script>
+<script src="account.js"></script>
+
+
+</body></html>
