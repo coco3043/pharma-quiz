@@ -1,4 +1,15 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* 更新日誌 */
+.acct{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:13px;margin-bottom:8px;color:#fff}
+.acct button{border:1px solid currentColor;background:none;color:inherit;border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;font:inherit}
+.acct .new{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:#ffd166;color:#1b1726;font-size:11px;font-weight:700;line-height:18px}
+#logDlg{border:0;border-radius:16px;padding:0;width:min(520px,calc(100vw - 32px));max-height:80vh;background:var(--bg);color:var(--ink)}
+#logDlg::backdrop{background:rgba(20,10,40,.5)}
+#logDlg header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+#logDlg h2{margin:0;font-size:18px}
+#logDlg .body{padding:4px 20px 20px;overflow:auto;max-height:calc(80vh - 64px)}
+#logDlg h3{margin:16px 0 6px;font-size:15px;color:var(--accent)}
+#logDlg ul{margin:0;padding-left:1.2em}#logDlg li{margin:4px 0;font-size:15px}
+</style></head><body>
 <!DOCTYPE html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>藥物分析國考題庫</title>
@@ -102,6 +113,7 @@ footer{font-size:13px;color:var(--muted);padding-block:0 32px}
 
 <header class="hero band">
   <div class="wrap">
+    <div class="acct" id="topRow"><button type="button" id="logBtn">更新日誌<span class="new" id="logNew" hidden>NEW</span></button></div>
     <h1>藥物分析國考題庫</h1>
     <div class="chap" role="tablist" aria-label="章節" id="chap"></div>
     <p id="sub"></p>
@@ -140,6 +152,7 @@ footer{font-size:13px;color:var(--muted);padding-block:0 32px}
 </main>
 <footer class="band"><div class="wrap">題目整理自藥師國考歷屆試題、課程講義中的練習題及老師提供的練習題，解析對照課程講義。標示「AI 推定」的題目，原始資料沒有附答案，由 AI 對照講義判斷。作答紀錄存在這台裝置的瀏覽器中；登入後會同步到帳號。</div></footer>
 
+<dialog id="logDlg" aria-labelledby="logTitle"><header><h2 id="logTitle">更新日誌</h2><button class="btn" id="logX" type="button">關閉</button></header><div class="body" id="logBody"></div></dialog>
 <script src="fat.js"></script>
 <script src="ex.js"></script>
 <script>
@@ -394,7 +407,7 @@ iod:{name:'碘量法與碘定法',Q:IOD,T:{dir:'碘量法（直接）',idm:'碘�
 ash:{name:'灰分與水分',Q:ASH,T:{ash:'灰分',tol:'甲苯蒸餾法',kf:'費氏（KF）水分測定',wat:'水分測定法的選擇',oth:'其他重量法（熾灼殘渣、粗纖維）'},cap:['熾灼前：碳化黑','灰化完全：灰白'],grad:'linear-gradient(90deg,#4a4452,#e4dfd6)'},
 fat:{name:'油脂常數',Q:(typeof FAT!=='undefined'?FAT:[]),T:{av:'酸價與酸度',ev:'皂化價與酯價',un:'不皂化物',iv:'碘價',oh:'羟值與乙醯值',ppt:'沉澱滴定（Volhard、Mohr、Fajans）'},cap:['酚酞：無色','終點：粉紅'],grad:'linear-gradient(90deg,#f2c14e,#e0457b)'},
 vol:{name:'揮發油定量',Q:(typeof VOL!=='undefined'?VOL:[]),T:{app:'裝置與含量測定',ald:'醛與酮',phe:'酚',alc:'醇與乙醇',phys:'物理性質'},cap:['油層：未反應','讀取剩餘體積'],grad:'linear-gradient(90deg,#d9a441,#7fb069)'},
-alk:{name:'生物鹼與胺類',Q:(typeof ALK!=='undefined'?ALK:[]),T:{ext:'萃取與蒸發',tit:'滴定與試劑',n:'含氮量（凱氏法）'},cap:['甲基紅：鹼性黃','酸性紅'],grad:'linear-gradient(90deg,#f2c14e,#d64550)'}
+alk:{name:'生物鹼與胺類',Q:(typeof ALK!=='undefined'?ALK:[]),T:{acid:'胺與生物鹼的酸鹼性',ext:'萃取與乳化',rgt:'生物鹼試劑',tit:'滴定與試劑',n:'含氮量（凱氏法）',ba:'顛茄、吐根與 aminophylline'},cap:['甲基紅：鹼性黃','酸性紅'],grad:'linear-gradient(90deg,#f2c14e,#d64550)'}
 };
 /* 章節歸位：只改「顯示在哪一章」，作答紀錄仍用原章節＋原順序（_k、_i）。索引從 0 起算；null＝隱藏重複題 */
 const MOVE={iod:{3:['alk','tit'],5:null,6:['alk','tit']},ash:{27:['alk','tit']},vol:{}};
@@ -472,6 +485,22 @@ $('resetNo').onclick=()=>{$('resetBtn').hidden=false;$('resetAsk').hidden=true;}
 $('resetYes').onclick=()=>{CH[cur].Q.forEach(q=>delete store[q._k][q._i]);save();$('resetBtn').hidden=false;$('resetAsk').hidden=true;render();};
 addEventListener('hashchange',()=>setChapter(location.hash.slice(1)));
 setChapter(location.hash.slice(1));
+
+/* 更新日誌：新紀錄加在最上面。id 改變時，沒看過的人會看到 NEW */
+const LOG=[
+{id:'2027-01-01',d:'2027/01/01',t:[
+'生物鹼與胺類：新增老師習題 50 題（本章共 64 題）',
+'新增「溶解度」章節：10 題 AI 出題，附溶解度速記表',
+'揮發油定量：新增旋光度、折光率、比重等國考題（本章 48 題）',
+'新增「揮發油定量」「生物鹼與胺類」兩章，並收錄講義練習題',
+'修正放錯章節的題目，隱藏重複題',
+'全站共 306 題']}
+];
+{const seen=localStorage.getItem('naq-log-seen');$('logNew').hidden=seen===LOG[0].id;
+$('logBody').innerHTML=LOG.map(e=>`<h3>${e.d}</h3><ul>${e.t.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
+$('logBtn').onclick=()=>{$('logDlg').showModal();localStorage.setItem('naq-log-seen',LOG[0].id);$('logNew').hidden=true;};
+$('logX').onclick=()=>$('logDlg').close();
+$('logDlg').addEventListener('click',e=>{if(e.target===$('logDlg'))$('logDlg').close();});}
 // 給 account.js 用
 window.quiz={get:()=>store,set(d){for(const k in CH)store[k]=Object.assign({},d&&d[k]);try{localStorage.setItem('naq-quiz',JSON.stringify(store))}catch(e){}render();}};
 }

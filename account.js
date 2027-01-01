@@ -20,8 +20,9 @@ const SITE_KEY = '0x4AAAAAAHMJtM0KhwVOiZOX';
   #authDlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
   #authMsg{color:#b3261e;min-height:1.4em;margin:8px 0 0;font-size:13px}
   </style>`);
-  document.querySelector('.hero .wrap').insertAdjacentHTML('afterbegin',
-    '<div class="acct"><span id="syncMsg" role="status"></span><button id="acctBtn" type="button"></button></div>');
+  const row = $('topRow');   // 與「更新日誌」同一行
+  row.insertAdjacentHTML('afterbegin', '<span id="syncMsg" role="status"></span>');
+  row.insertAdjacentHTML('beforeend', '<button id="acctBtn" type="button"></button>');
   document.body.insertAdjacentHTML('beforeend', `<dialog id="authDlg"><form id="authForm">
     <div class="tabs"><button type="button" data-m="login">登入</button><button type="button" data-m="register">註冊</button></div>
     <input id="aNick" placeholder="暱稱（不用真名）" autocomplete="username" maxlength="16" required>
@@ -107,4 +108,3 @@ const SITE_KEY = '0x4AAAAAAHMJtM0KhwVOiZOX';
   };
   paint(); pull();
 })();
-
