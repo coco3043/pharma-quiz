@@ -1,6 +1,6 @@
 /* 帳號與同步。部署時只要填下面兩行；沒填時網站照常使用（紀錄只存本機）。 */
-const API_URL = '';   // https://script.google.com/macros/s/AKfycbxuBjZTid2QxQj4BTPwZWRz9irTOj8hbAmZzkeMT7JnedW4HpVnedHC0Z6DkW0riMQ/exec
-const SITE_KEY = '';  // 0x4AAAAAAHMJtM0KhwVOiZOX
+const API_URL = 'https://script.google.com/macros/s/AKfycbxuBjZTid2QxQj4BTPwZWRz9irTOj8hbAmZzkeMT7JnedW4HpVnedHC0Z6DkW0riMQ/exec';
+const SITE_KEY = '0x4AAAAAAHMJtM0KhwVOiZOX';
 
 (function () {
   if (!API_URL || !SITE_KEY) return;
@@ -107,3 +107,4 @@ const SITE_KEY = '';  // 0x4AAAAAAHMJtM0KhwVOiZOX
   };
   paint(); pull();
 })();
+
