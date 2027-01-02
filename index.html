@@ -9,6 +9,27 @@
 #logDlg .body{padding:4px 20px 20px;overflow:auto;max-height:calc(80vh - 64px)}
 #logDlg h3{margin:16px 0 6px;font-size:15px;color:var(--accent)}
 #logDlg ul{margin:0;padding-left:1.2em}#logDlg li{margin:4px 0;font-size:15px}
+/* 錯題匯出 PDF */
+.pick{display:inline-flex;align-items:center;gap:4px;font-size:13px;min-height:32px;cursor:pointer}
+.pick input,#pickAll{width:20px;height:20px;accent-color:var(--accent)}
+#pdfBar{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+#pdfBar label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+#printArea{display:none}
+@media print{
+  @page{margin:14mm}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block;color:#111;background:#fff;font:12.5px/1.6 var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea h1{font-size:20px;margin:0 0 4px}
+  #printArea .pmeta{font-size:11px;color:#666;margin:0 0 6px}
+  .pq{break-inside:avoid;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #ccc}
+  .pstem{font-size:14px;font-weight:600;margin:0 0 6px}
+  .popts{list-style:none;margin:0 0 6px;padding:0}
+  .popts li{margin:2px 0;padding:2px 6px;border-radius:4px}
+  .popts li.ok{background:#dff3e6;font-weight:700;color:#0a6b37}
+  .popts li.no{background:#fbe1de;color:#a3241b}
+  .pexp{font-size:11.5px;background:#f4f1fa;padding:6px 10px;border-radius:6px}
+  .pexp p,.pexp ul{margin:0 0 4px}.pexp .eq{font-family:monospace;margin:0 0 4px}
+}
 </style></head><body>
 <!DOCTYPE html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -140,6 +161,7 @@ footer{font-size:13px;color:var(--muted);padding-block:0 32px}
     <span class="spacer"></span>
     <span class="count" id="count"></span>
     <button class="btn" id="resetBtn">清除紀錄</button>
+    <span id="pdfBar" hidden><label><input type="checkbox" id="pickAll"> 全選</label><button class="btn" id="pdfBtn" type="button">匯出 PDF（<b id="pdfN">0</b>）</button></span>
     <span id="resetAsk" hidden><button class="btn warn" id="resetYes">確定清除</button> <button class="btn" id="resetNo">取消</button></span>
   </div>
 </div>
@@ -152,6 +174,7 @@ footer{font-size:13px;color:var(--muted);padding-block:0 32px}
 </main>
 <footer class="band"><div class="wrap">題目整理自藥師國考歷屆試題、課程講義中的練習題及老師提供的練習題，解析對照課程講義。標示「AI 推定」的題目，原始資料沒有附答案，由 AI 對照講義判斷。作答紀錄存在這台裝置的瀏覽器中；登入後會同步到帳號。</div></footer>
 
+<div id="printArea" aria-hidden="true"></div>
 <dialog id="logDlg" aria-labelledby="logTitle"><header><h2 id="logTitle">更新日誌</h2><button class="btn" id="logX" type="button">關閉</button></header><div class="body" id="logBody"></div></dialog>
 <script src="fat.js"></script>
 <script src="ex.js"></script>
@@ -424,6 +447,7 @@ try{store=JSON.parse(localStorage.getItem('naq-quiz')||'{}')||{}}catch(e){store=
 if(!('naq' in store)&&!('iod' in store)&&!('ash' in store))store={naq:store};
 for(const k in CH)store[k]=store[k]||{};
 const save=()=>{try{localStorage.setItem('naq-quiz',JSON.stringify(store))}catch(e){};window.onQuizSave&&onQuizSave();};
+const sel=new Set();let shown=[];
 let cur='naq',filter='all',tag='all',src='all',order=[],shuffled=false;
 const SRC={exam:'國考',hand:'講義練習題',teach:'老師練習題',ai:'AI 出題'};
 const srcOf=q=>q.gen?'ai':(q.y||q.src==='e')?'exam':(q.src==='t'?'teach':'hand');
@@ -431,7 +455,7 @@ const $=id=>document.getElementById(id);
 $('chap').innerHTML=Object.entries(CH).map(([k,c])=>`<button role="tab" data-ch="${k}" aria-selected="false">${c.name}（${c.Q.length}）</button>`).join('');
 $('chap').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b){if(location.hash==='#'+b.dataset.ch)setChapter(b.dataset.ch);else location.hash=b.dataset.ch;}});
 function setChapter(k){
-  if(!CH[k])k='naq';cur=k;const c=CH[k];filter='all';tag='all';src='all';shuffled=false;order=c.Q.map((_,i)=>i);
+  if(!CH[k])k='naq';cur=k;sel.clear();const c=CH[k];filter='all';tag='all';src='all';shuffled=false;order=c.Q.map((_,i)=>i);
   document.querySelectorAll('#chap button').forEach(b=>b.setAttribute('aria-selected',b.dataset.ch===k));
   document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));
   $('orderBtn').textContent='隨機排序';
@@ -457,7 +481,7 @@ function card(i){
   const opts=q.o.map((t,j)=>{let cls='';if(has){if(j===q.a)cls=' right';else if(j===c)cls=' wrong';}
     return `<button class="opt${cls}" data-q="${i}" data-o="${j}" ${has?'disabled':''}><span class="k">${K[j]}</span><span>${t}</span></button>`}).join('');
   return `<article class="card${has?(ok?' is-ok':' is-bad'):''}" id="q${i}">
-    <div class="meta"><span class="pill no">#${i+1}</span><span class="pill${srcOf(q)==='teach'?' teach':''}">${q.y?`${q.y} 年第 ${q.n} 次`:q.src==='e'?'國考（年份未標）':SRC[srcOf(q)]}</span>${q.ai&&!q.gen?'<span class="pill">AI 推定</span>':''}<span class="pill tag">${T[q.t]}</span>${has?`<span class="state ${ok?'ok':'bad'}">${ok?'答對':'答錯'}</span>`:''}</div>
+    <div class="meta">${filter==='wrong'&&has&&!ok?`<label class="pick"><input type="checkbox" data-pick="${i}"${sel.has(i)?' checked':''}>選取</label>`:''}<span class="pill no">#${i+1}</span><span class="pill${srcOf(q)==='teach'?' teach':''}">${q.y?`${q.y} 年第 ${q.n} 次`:q.src==='e'?'國考（年份未標）':SRC[srcOf(q)]}</span>${q.ai&&!q.gen?'<span class="pill">AI 推定</span>':''}<span class="pill tag">${T[q.t]}</span>${has?`<span class="state ${ok?'ok':'bad'}">${ok?'答對':'答錯'}</span>`:''}</div>
     <div class="stem">${q.s}</div>${q.img?`<img class="figimg" src="${q.img}" alt="題目附圖：實驗裝置">`:''}${q.fig?`<div class="fig">${q.fig}</div>`:''}${q.note?`<div class="note">${q.note}</div>`:''}
     <div class="opts">${opts}</div>
     ${has?`<div class="exp"><h3>正解（${K[q.a]}）${ok?'':`　你選了（${K[c]}）`}</h3>${q.e}<div class="exp-foot"><button class="btn" data-redo="${i}">再做一次</button></div></div>`:''}
@@ -468,8 +492,22 @@ function render(){
   const ids=order.filter(i=>(tag==='all'||Q[i].t===tag)&&(src==='all'||srcOf(Q[i])===src)&&(filter==='all'||(filter==='todo'?got(Q[i])===undefined:(got(Q[i])!==undefined&&got(Q[i])!==Q[i].a))));
   $('count').textContent=`顯示 ${ids.length} 題`;
   $('list').innerHTML=ids.length?ids.map(card).join(''):`<div class="empty">${filter==='wrong'?'目前沒有答錯的題目。':'這個篩選條件下沒有題目。'}</div>`;
-  stats();
+  stats();shown=ids;pdfUI();
 }
+function pdfUI(){
+  const on=filter==='wrong';$('pdfBar').hidden=!on;if(!on)return;
+  for(const i of [...sel])if(!shown.includes(i))sel.delete(i);
+  $('pdfN').textContent=sel.size;$('pdfBtn').disabled=!sel.size;
+  $('pickAll').disabled=!shown.length;$('pickAll').checked=shown.length>0&&shown.every(i=>sel.has(i));
+}
+$('list').addEventListener('change',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const i=+b.dataset.pick;b.checked?sel.add(i):sel.delete(i);pdfUI();});
+$('pickAll').onchange=e=>{shown.forEach(i=>e.target.checked?sel.add(i):sel.delete(i));render();};
+$('pdfBtn').onclick=()=>{
+  const c=CH[cur],Q=c.Q,items=[...sel].sort((a,b)=>a-b).map(i=>Q[i]);if(!items.length)return;
+  $('printArea').innerHTML=`<h1>錯題整理｜${c.name}</h1><p class="pmeta">${new Date().toLocaleDateString('zh-TW')}・共 ${items.length} 題</p>`+items.map((q,n)=>{const mine=got(q);
+    return `<section class="pq"><div class="pmeta">${q.y?`${q.y} 年第 ${q.n} 次`:q.src==='e'?'國考（年份未標）':SRC[srcOf(q)]}・${c.T[q.t]}</div><div class="pstem">${n+1}. ${q.s}</div><ol class="popts">${q.o.map((t,j)=>`<li class="${j===q.a?'ok':j===mine?'no':''}">${K[j]}. ${t}${j===q.a?'　✓ 正解':j===mine?'　✗ 你選的':''}</li>`).join('')}</ol><div class="pexp">${q.e}</div></section>`}).join('');
+  window.print();
+};
 $('list').addEventListener('click',e=>{
   const b=e.target.closest('.opt');
   if(b&&!b.disabled){const i=+b.dataset.q;const q=CH[cur].Q[i];store[q._k][q._i]=+b.dataset.o;save();const el=$('q'+i);el.outerHTML=card(i);stats();return;}
@@ -488,6 +526,7 @@ setChapter(location.hash.slice(1));
 
 /* 更新日誌：新紀錄加在最上面。id 改變時，沒看過的人會看到 NEW */
 const LOG=[
+{id:'2027-01-02',d:'2027/01/02',t:['新增錯題匯出：在「答錯」篩選勾選題目，按「匯出 PDF」']},
 {id:'2027-01-01',d:'2027/01/01',t:[
 '生物鹼與胺類：新增老師習題 50 題（本章共 64 題）',
 '新增「溶解度」章節：10 題 AI 出題，附溶解度速記表',
